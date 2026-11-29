@@ -2452,7 +2452,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
    Ogni fila contiene le foto due volte: a metà ricomincia senza che si veda. Parte solo quando le foto sono pronte. */
 (()=>{const go=()=>{const F=document.getElementById('fasce');if(!F)return setTimeout(go,200);
   const T=[...F.querySelectorAll('.tr')],ims=[...F.querySelectorAll('img')];
-  const avvia=()=>{T.forEach((t,i)=>{const w=t.scrollWidth/2;t.style.setProperty('--dur',(w/(i%2?34:40)).toFixed(1)+'s')});F.classList.add('go')};
+  const avvia=()=>{T.forEach((t,i)=>{const w=t.scrollWidth/2;t.style.setProperty('--dur',(w/(i%2?17:20)).toFixed(1)+'s')});F.classList.add('go')};
   Promise.all(ims.map(im=>(im.decode?im.decode():Promise.resolve()).catch(()=>{}))).then(avvia);setTimeout(()=>{if(!F.classList.contains('go'))avvia()},6000);
   new IntersectionObserver(es=>F.classList.toggle('vis',es[0].isIntersecting),{rootMargin:'200px 0px'}).observe(F)};
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go()})();
