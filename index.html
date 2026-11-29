@@ -1527,7 +1527,8 @@ html body #fasce{padding:clamp(34px,6vw,76px) 0;gap:14px}
 html body #fasce .row{height:clamp(230px,27vw,380px)}
 html body #fasce .tr{gap:14px}
 html body #fasce img{aspect-ratio:auto!important;width:auto!important;height:100%!important;object-fit:contain!important;filter:none!important;border-radius:4px}
-html body #fasce .row{contain:layout paint}
+html body #fasce .row{contain:layout paint;transform:translateZ(0)}
+html body #fasce .tr img{transform:translateZ(0);backface-visibility:hidden}
 html body #fasce .tr{animation:fsScorri var(--dur,60s) linear infinite!important;animation-play-state:paused!important;will-change:transform;backface-visibility:hidden;transform:translate3d(0,0,0)}
 html body #fasce .row.b .tr{animation-direction:reverse!important}
 html body #fasce.go.vis .tr{animation-play-state:running!important}
@@ -2452,7 +2453,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
    Ogni fila contiene le foto due volte: a metà ricomincia senza che si veda. Parte solo quando le foto sono pronte. */
 (()=>{const go=()=>{const F=document.getElementById('fasce');if(!F)return setTimeout(go,200);
   const T=[...F.querySelectorAll('.tr')],ims=[...F.querySelectorAll('img')];
-  const avvia=()=>{T.forEach((t,i)=>{const w=t.scrollWidth/2;t.style.setProperty('--dur',(w/(i%2?17:20)).toFixed(1)+'s')});F.classList.add('go')};
+  const avvia=()=>{T.forEach((t,i)=>{const w=t.scrollWidth/2;t.style.setProperty('--dur',(w/(i%2?8:9)).toFixed(1)+'s')});F.classList.add('go')};
   Promise.all(ims.map(im=>(im.decode?im.decode():Promise.resolve()).catch(()=>{}))).then(avvia);setTimeout(()=>{if(!F.classList.contains('go'))avvia()},6000);
   new IntersectionObserver(es=>F.classList.toggle('vis',es[0].isIntersecting),{rootMargin:'200px 0px'}).observe(F)};
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go()})();
