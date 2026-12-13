@@ -1535,9 +1535,9 @@ html body #fasce.go.vis .tr{animation-play-state:running!important}
 @media (prefers-reduced-motion:reduce){html body #fasce .tr{animation:none!important}}
 /* ===== apertura col tasto "Entra" (13 dicembre): facciata pulita e simmetrica, ripresa automatica, finale sulla foto di fuori ===== */
 #apertura:after{opacity:1;transition:opacity 1.2s ease}
-#apertura.play:after{opacity:.25}
+#apertura.play:after{opacity:0}
 #apertura .ap-vig{opacity:1;transition:opacity 1.4s ease}
-#apertura.play .ap-vig{opacity:.55}
+#apertura.play .ap-vig{opacity:.2}
 /* facciata: tutto al centro, in colonna */
 html body #apertura .ap-intro{opacity:1;transform:none;justify-content:center;gap:14px;pointer-events:none;
  background:radial-gradient(ellipse 58% 42% at 50% 50%,rgba(14,8,8,.55),rgba(14,8,8,.2) 60%,transparent 80%);
@@ -1572,10 +1572,10 @@ html body #apertura .ap-salta:focus-visible{outline:1px solid #e2c9a1;outline-of
 #apertura.play .ap-bar{opacity:1}
 #apertura.fu .ap-bar{opacity:0}
 /* FINALE (come nella versione 4): la ripresa sfuma nella foto vera del locale da fuori, che si assesta lenta */
-#apertura .ap-fuori{position:absolute;inset:-3%;background:url(media/fuori_m.webp) center/cover no-repeat;opacity:0;transform:scale(1.08);filter:brightness(.85) saturate(1.1);
- transition:opacity 1.6s cubic-bezier(.4,0,.2,1),transform 9s cubic-bezier(.2,.6,.2,1)}
+#apertura .ap-fuori{position:absolute;inset:0;background:url(media/fuori_m.webp) center/cover no-repeat;opacity:0;filter:brightness(.9) saturate(1.1);
+ transition:opacity .9s cubic-bezier(.4,0,.2,1)}
 @media (min-aspect-ratio:1/1){#apertura .ap-fuori{background-image:url(media/fuori_d.webp)}}
-#apertura.fu .ap-fuori{opacity:1;transform:scale(1)}
+#apertura.fu .ap-fuori{opacity:1}
 #apertura.end:after{opacity:1;background:radial-gradient(ellipse 72% 36% at 50% 50%,rgba(8,6,4,.66),rgba(8,6,4,.32) 62%,transparent 100%),linear-gradient(180deg,rgba(8,6,4,.42),transparent 18%,transparent 78%,rgba(8,6,4,.6))}
 #apertura.end .ap-vig{opacity:.5}
 /* scritte del finale: tutto al centro */
@@ -2354,14 +2354,14 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
   const el=a.querySelector('.ap-status');el.textContent=txt;if(s&&!s.open)el.classList.add('closed')}catch(_){}
  /* LA RIPRESA: parte al tocco di "Entra" e va da sola */
  const sg=a.querySelector('.ap-stage'),cv=sg.querySelector('canvas'),cx=cv.getContext('2d',{alpha:false}),fu=a.querySelector('.ap-fuori'),btn=a.querySelector('.ap-entra'),ring=btn.querySelector('.c');
- const N=140,WIDE=matchMedia('(min-aspect-ratio:1/1)').matches,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,D=WIDE?8200:7400,FU=.86;
+ const N=140,WIDE=matchMedia('(min-aspect-ratio:1/1)').matches,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,D=WIDE?5000:4400,FU=.9;
  const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)};
  /* computer: il video verticale riempie lo schermo e l'inquadratura segue la scena */
  const KP=[[0,0.47],[0.101,0.5],[0.374,0.5],[0.576,0.45],[0.77,0.4],[0.906,0.3],[0.971,0.22],[1,0.2]];
  const apy=t=>{if(t<=0)return KP[0][1];for(let i=1;i<KP.length;i++){if(t<=KP[i][0]){const[p,x]=KP[i-1],[q,y]=KP[i],k=(t-p)/(q-p),e=k*k*(3-2*k);return x+(y-x)*e}}return KP[KP.length-1][1]};
  const fr=new Array(N),ok=new Array(N).fill(false);let nOk=0;
  const url=i=>'media/es4/'+String(i+1).padStart(3,'0')+'.webp';
- const size=()=>{const d=Math.min(devicePixelRatio||1,WIDE?1.25:1.6),r=sg.getBoundingClientRect();cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)};
+ const size=()=>{const d=Math.min(devicePixelRatio||1,WIDE?1.5:2),r=sg.getBoundingClientRect();cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high'};
  const blit=(im,py,al)=>{const W=cv.width,H=cv.height,k=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;cx.globalAlpha=al;cx.drawImage(im,(W-w)/2,WIDE?(H-h)*py:(H-h)/2,w,h)};
  const near=i=>{for(let d=0;d<N;d++){if(i-d>=0&&ok[i-d])return i-d;if(i+d<N&&ok[i+d])return i+d}return -1};
  const draw=f=>{const i=Math.floor(f),t=f-i,j=near(i);if(j<0)return;const py=apy(f/(N-1));blit(fr[j],py,1);
@@ -2381,7 +2381,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
   if(RM){draw(N-1);fine();return}
   let t0=0;const step=t=>{if(state!=='play')return;if(!t0)t0=t;const k=cl((t-t0)/D);
    /* velocità quasi costante, con partenza e arrivo morbidi */
-   const e=.55*k+.45*(.5-.5*Math.cos(Math.PI*k));draw(e*(N-1));
+   const e=.75*k+.25*(.5-.5*Math.cos(Math.PI*k));draw(e*(N-1));
    a.style.setProperty('--prog',e.toFixed(4));
    if(k>=FU&&!a.classList.contains('fu'))a.classList.add('fu');
    if(k<1)requestAnimationFrame(step);else setTimeout(fine,250)};
