@@ -1614,13 +1614,14 @@ html:not(.ap-ok) #racconto .ri.fit:before,html:not(.ap-ok) #story .ph,html:not(.
 <div id="track"><div id="stage"><div id="fade"></div></div></div>
 
 <div class="sv2-fest" style="--p:#140b0b;--n:#ebcb8b" aria-hidden="true"></div>
+<section id="racconto" aria-label="La nostra storia"></section>
+
 <section id="carte" class="sv2" aria-labelledby="carteTit">
     <h2 class="tit" id="carteTit"></h2>
   <p class="sotto" id="carteSotto"></p>
   <div class="tavolo"><div class="aureola" aria-hidden="true"></div><div class="mazzo" id="mazzo" data-lenis-prevent-touch></div></div>
 </section>
 <div class="sv2-fest sv2-fest-giu" style="--p:#ebcb8b;--n:#0d0a08" aria-hidden="true"></div>
-<section id="racconto" aria-label="La nostra storia"></section>
 <div class="sv2-fest sv2-fest-su" style="--p:#83171c;--n:#0d0a08" aria-hidden="true"></div>
 <section id="menu" class="sv2" aria-labelledby="menuTit">
   <div class="menu-in">
@@ -2340,7 +2341,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
    <p class="ap-fr ap-rv">${EN?'Family recipes, seasonal cooking and wines from small producers.':'Ricette di famiglia, cucina di stagione e vini di piccoli produttori.'}</p>
    <div class="ap-status ap-rv"></div>
    <div class="ap-acts ap-rv"><a class="ap-btn main" href="#book">${ic.cal}<span>${EN?'Book':'Prenota'}</span></a><a class="ap-btn" href="tel:${tel}">${ic.tel}<span>${EN?'Call':'Chiama'}</span></a><a class="ap-btn" href="${maps}" target="_blank" rel="noopener">${ic.map}<span>${EN?'Directions':'Portami lì'}</span></a></div>
-   <a class="ap-giu ap-rv" href="#carte">${EN?'Discover':'Scopri'}<i></i></a></div>`;
+   <a class="ap-giu ap-rv" href="#racconto">${EN?'Discover':'Scopri'}<i></i></a></div>`;
  st.appendChild(a);
  const wrap=a.querySelector('.ap-wrap');wrap.inert=true;
  /* stato aperto/chiuso, scritto a gesso */
@@ -2407,7 +2408,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
  btn.addEventListener('click',()=>{if(state!=='intro')return;if(ready||RM)run();else{want=true;a.classList.add('wait')}});
  a.querySelector('.ap-salta').addEventListener('click',()=>{draw(N-1);fine()});
  /* "Scopri" porta alle carte */
- a.querySelector('.ap-giu').addEventListener('click',e=>{const c=document.getElementById('carte');if(c){e.preventDefault();c.scrollIntoView({behavior:RM?'auto':'smooth'})}});
+ a.querySelector('.ap-giu').addEventListener('click',e=>{const c=document.getElementById('racconto');if(c){e.preventDefault();c.scrollIntoView({behavior:RM?'auto':'smooth'})}});
  /* chi scorre la pagina senza toccare "Entra" trova comunque la schermata di benvenuto tornando su */
  addEventListener('scroll',()=>{if(state==='intro'&&scrollY>innerHeight*.6){draw(N-1);a.classList.add('fu','end','subito');state='end';wrap.inert=false}},{passive:true});
 })();
