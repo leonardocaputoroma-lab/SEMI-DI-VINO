@@ -1596,6 +1596,13 @@ html body #apertura .ap-wrap{position:absolute;inset:0;max-width:none;display:fl
 @media (max-height:700px){#apertura .ap-fr{display:none}#apertura .ap-btn{min-height:56px}}
 @media (prefers-reduced-motion:reduce){#apertura .ap-rv,#apertura .ap-fuori,#apertura .ap-intro{transition:opacity .4s!important;transform:none!important}#apertura.carico .ap-entra:before{animation:none}}
 html:not(.ap-ok) #racconto .ri.fit:before,html:not(.ap-ok) #story .ph,html:not(.ap-ok) #story .blr{background-image:none!important}
+/* ripresa più luminosa, con i lati sfocati che portano lo sguardo al centro */
+#apertura .ap-stage canvas{transition:filter .8s ease}
+#apertura.play .ap-stage canvas{filter:brightness(1.18) saturate(1.08) contrast(1.03)}
+#apertura .ap-sfoc{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s ease;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+ -webkit-mask-image:radial-gradient(ellipse 62% 72% at 50% 50%,transparent 52%,#000 100%);mask-image:radial-gradient(ellipse 62% 72% at 50% 50%,transparent 52%,#000 100%)}
+#apertura.play .ap-sfoc{opacity:1}
+#apertura.fu .ap-sfoc{opacity:0}
 </style>
 <link rel="stylesheet" href="sv2.css">
 <script>/* le foto più in basso si scaricano dopo la ripresa d'ingresso, così il tasto Entra è pronto prima */window.__dopo=f=>{let d=0;const g=()=>{if(!d){d=1;f()}};if(window.__apOk)return g();addEventListener('apertura-ok',g,{once:true});setTimeout(g,9000)};__dopo(()=>document.documentElement.classList.add('ap-ok'));</script>
@@ -2315,7 +2322,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
   map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'};
  const tel=I.phone||'+393927474596',maps=I.maps||'https://www.google.com/maps/dir/?api=1&destination=Semi+di+Vino+Via+Alessandria+230+Roma';
  const SIGN='<img src="media/v4/insegna.webp" alt="Semi di Vino, ristorante enoteca" width="1386" height="368">';
- a.innerHTML=`<div class="ap-stage"><img class="ap-prima" src="media/es4/001.webp" alt=""><canvas aria-hidden="true"></canvas><div class="ap-fuori" aria-hidden="true"></div></div>
+ a.innerHTML=`<div class="ap-stage"><img class="ap-prima" src="media/es4/001.webp" alt=""><canvas aria-hidden="true"></canvas><div class="ap-sfoc" aria-hidden="true"></div><div class="ap-fuori" aria-hidden="true"></div></div>
   <div class="ap-vig" aria-hidden="true"></div>
   <div class="ap-intro">
    <span class="ap-mo">${EN?'Wine bar &amp; kitchen':'Enoteca con cucina'}</span>
@@ -2353,7 +2360,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
   const el=a.querySelector('.ap-status');el.textContent=txt;if(s&&!s.open)el.classList.add('closed')}catch(_){}
  /* LA RIPRESA: parte al tocco di "Entra" e va da sola */
  const sg=a.querySelector('.ap-stage'),cv=sg.querySelector('canvas'),cx=cv.getContext('2d',{alpha:false}),fu=a.querySelector('.ap-fuori'),btn=a.querySelector('.ap-entra'),ld=btn.querySelector('.ap-ld');
- const N=140,WIDE=matchMedia('(min-aspect-ratio:1/1)').matches,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,D=4000,FU=.9;
+ const N=140,WIDE=matchMedia('(min-aspect-ratio:1/1)').matches,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,D=3600,FU=.88;
  const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)};
  /* computer: il video verticale riempie lo schermo e l'inquadratura segue la scena */
  const KP=[[0,0.47],[0.101,0.5],[0.374,0.5],[0.576,0.45],[0.77,0.4],[0.906,0.3],[0.971,0.22],[1,0.2]];
@@ -2384,7 +2391,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
   if(RM){draw(N-1);fine();return}
   let t0=0;const step=t=>{if(state!=='play')return;if(!t0)t0=t;const k=cl((t-t0)/D);
    /* parte tranquilla e accelera verso la fine, come un vero ingresso */
-   const e=.28*k+.72*k*k;draw(e*(N-1));
+   const e=.18*k+.82*Math.pow(k,2.3);draw(e*(N-1));
    a.style.setProperty('--prog',e.toFixed(4));
    if(k>=FU&&!a.classList.contains('fu'))a.classList.add('fu');
    if(k<1)requestAnimationFrame(step);else setTimeout(fine,250)};
