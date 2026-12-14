@@ -2367,8 +2367,16 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
  const apy=t=>{if(t<=0)return KP[0][1];for(let i=1;i<KP.length;i++){if(t<=KP[i][0]){const[p,x]=KP[i-1],[q,y]=KP[i],k=(t-p)/(q-p),e=k*k*(3-2*k);return x+(y-x)*e}}return KP[KP.length-1][1]};
  const fr=new Array(N),ok=new Array(N).fill(false);let nOk=0;
  const url=i=>'media/es4/'+String(i+1).padStart(3,'0')+'.webp';
- const size=()=>{const d=Math.min(devicePixelRatio||1,WIDE?1.5:2),r=sg.getBoundingClientRect();cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high'};
- const blit=(im,py,al)=>{const W=cv.width,H=cv.height,k=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;cx.globalAlpha=al;cx.drawImage(im,(W-w)/2,WIDE?(H-h)*py:(H-h)/2,w,h)};
+ const size=()=>{const d=Math.min(devicePixelRatio||1,2),r=sg.getBoundingClientRect();cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high'};
+ /* computer: la ripresa verticale resta nitida al centro (non viene allargata) e ai lati c'è la stessa scena sfocata e un po' più scura */
+ const sc=document.createElement('canvas'),sx=sc.getContext('2d');sc.width=48;sc.height=27;
+ const blit=(im,py,al)=>{const W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight;cx.globalAlpha=al;
+  if(!WIDE||H/W>1.2){const k=Math.max(W/iw,H/ih),w=iw*k,h=ih*k;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);return}
+  sc.height=Math.max(8,Math.round(48*H/W));const ks=Math.max(48/iw,sc.height/ih);sx.drawImage(im,(48-iw*ks)/2,(sc.height-ih*ks)/2,iw*ks,ih*ks);
+  cx.drawImage(sc,0,0,W,H);cx.fillStyle='rgba(10,6,4,.38)';cx.fillRect(0,0,W,H);
+  const k=H/ih,w=iw*k,x=(W-w)/2;cx.drawImage(im,x,0,w,H);
+  const f=Math.round(w*.08);let g=cx.createLinearGradient(x,0,x+f,0);g.addColorStop(0,'rgba(10,6,4,.55)');g.addColorStop(1,'rgba(10,6,4,0)');cx.fillStyle=g;cx.fillRect(x,0,f,H);
+  g=cx.createLinearGradient(x+w,0,x+w-f,0);g.addColorStop(0,'rgba(10,6,4,.55)');g.addColorStop(1,'rgba(10,6,4,0)');cx.fillStyle=g;cx.fillRect(x+w-f,0,f,H)};
  const near=i=>{for(let d=0;d<N;d++){if(i-d>=0&&ok[i-d])return i-d;if(i+d<N&&ok[i+d])return i+d}return -1};
  const draw=f=>{let lo=Math.floor(f),hi=Math.min(N-1,Math.ceil(f));while(lo>0&&!ok[lo])lo--;while(hi<N-1&&!ok[hi])hi++;
   if(!ok[lo])lo=hi;if(!ok[hi])hi=lo;if(!ok[lo])return;const py=apy(f/(N-1));blit(fr[lo],py,1);
