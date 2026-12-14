@@ -54,7 +54,7 @@ const apriCarta = i => {
   const c = S.carte.lista[i]; zoomDa = document.activeElement;
   zoom.setAttribute('aria-label', t(c.titolo));
   zoom.innerHTML = `<div class="carta" style="--c:${c.colore}"><div class="carta-in">
-    <div class="faccia fronte"><img src="${c.img}" width="${c.w}" height="${c.h}" alt=""></div>
+    <div class="faccia fronte"><img src="${c.img}" width="${c.w}" height="${c.h}" alt="" loading="lazy" decoding="async"></div>
     <div class="faccia dorso">${dorso(c, i)}</div></div></div>`;
   zoom.inert = false; zoom.classList.add('on');
   requestAnimationFrame(() => requestAnimationFrame(() => zoom.classList.add('girata')));

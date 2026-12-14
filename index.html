@@ -1547,21 +1547,20 @@ html body #apertura.play .ap-intro,html body #apertura.end .ap-intro{opacity:0;t
 #apertura .ap-via{color:rgba(243,230,207,.8);letter-spacing:.22em;text-indent:.22em}
 #apertura .ap-intro .ap-sign img{display:block;width:min(340px,74vw);height:auto;filter:drop-shadow(0 10px 26px rgba(0,0,0,.75)) drop-shadow(0 2px 4px rgba(0,0,0,.5))}
 @media (min-aspect-ratio:1/1){#apertura .ap-intro .ap-sign img{width:min(420px,30vw)}}
-/* il tasto: un cerchio sottile color oro, che si riempie mentre si carica la ripresa e poi "respira" */
-html body #apertura .ap-entra{all:unset;box-sizing:border-box;pointer-events:auto;cursor:pointer;position:relative;margin-top:clamp(18px,5svh,44px);width:104px;height:104px;border-radius:50%;
- display:grid;place-items:center;-webkit-tap-highlight-color:transparent;background:rgba(14,8,8,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
- transition:transform .5s cubic-bezier(.2,.7,.2,1),background .4s}
-html body #apertura .ap-entra span{font:400 .86rem/1 'Oswald','Arial Narrow',Arial,sans-serif;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:#f3e6cf;text-shadow:0 1px 8px rgba(0,0,0,.8)}
-#apertura .ap-entra svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
-#apertura .ap-entra circle{fill:none;stroke-width:1}
-#apertura .ap-entra .t{stroke:rgba(226,201,161,.28)}
-#apertura .ap-entra .c{stroke:#e2c9a1;stroke-dasharray:301.6;stroke-dashoffset:301.6;transition:stroke-dashoffset .3s linear}
-#apertura .ap-entra:before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(226,201,161,.55);opacity:0}
-#apertura.carico .ap-entra:before{animation:apRespiro 2.8s cubic-bezier(.3,0,.2,1) infinite}
-@keyframes apRespiro{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.45);opacity:0}}
-html body #apertura .ap-entra:hover{transform:scale(1.05);background:rgba(138,34,50,.35)}
-html body #apertura .ap-entra:focus-visible{outline:2px solid #e2c9a1;outline-offset:6px}
-#apertura.wait .ap-entra span{opacity:.6}
+/* il tasto: come una piccola insegna d'enoteca, carta color crema con la cornice bordeaux, scritta in corsivo */
+html body #apertura .ap-entra{all:unset;box-sizing:border-box;pointer-events:auto;cursor:pointer;position:relative;overflow:hidden;margin-top:clamp(18px,5svh,44px);
+ display:inline-flex;align-items:center;justify-content:center;gap:14px;min-width:200px;padding:13px 30px 14px;border-radius:8px;
+ background:linear-gradient(180deg,#f6e9cb,#ead6ac);border:2px solid #8a2232;box-shadow:inset 0 0 0 3px #f3e2bd,inset 0 0 0 4px rgba(138,34,50,.55),0 10px 28px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.4);
+ -webkit-tap-highlight-color:transparent;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+html body #apertura .ap-entra .ap-lb{font:italic 500 1.75rem/1 'Cormorant Garamond',Georgia,'Times New Roman',serif;letter-spacing:.02em;color:#7a1c2b}
+#apertura .ap-entra .ap-or{font:400 1rem/1 Georgia,serif;color:#a8303f;opacity:.85}
+#apertura .ap-entra .ap-or.r{transform:scaleX(-1)}
+#apertura .ap-entra .ap-ld{position:absolute;left:10px;right:10px;bottom:6px;height:1px;background:rgba(138,34,50,.6);transform-origin:0 50%;transform:scaleX(0);transition:transform .25s linear,opacity .5s}
+#apertura.carico .ap-entra .ap-ld{opacity:0}
+html body #apertura .ap-entra:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 3px #f3e2bd,inset 0 0 0 4px rgba(138,34,50,.55),0 16px 34px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.4)}
+html body #apertura .ap-entra:active{transform:translateY(1px)}
+html body #apertura .ap-entra:focus-visible{outline:2px solid #e2c9a1;outline-offset:5px}
+#apertura.wait .ap-entra .ap-lb{opacity:.65}
 /* "Salta": piccolo, in basso al centro, solo durante la ripresa */
 html body #apertura .ap-salta{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);z-index:3;padding:8px 16px;
  font:400 .68rem/1 'Oswald','Arial Narrow',Arial,sans-serif;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;color:rgba(243,230,207,.75);text-shadow:0 1px 8px rgba(0,0,0,.9);opacity:0;pointer-events:none;transition:opacity .6s ease 1.2s}
@@ -1596,8 +1595,10 @@ html body #apertura .ap-wrap{position:absolute;inset:0;max-width:none;display:fl
 #apertura.subito .ap-rv,#apertura.subito .ap-fuori{transition:none!important}
 @media (max-height:700px){#apertura .ap-fr{display:none}#apertura .ap-btn{min-height:56px}}
 @media (prefers-reduced-motion:reduce){#apertura .ap-rv,#apertura .ap-fuori,#apertura .ap-intro{transition:opacity .4s!important;transform:none!important}#apertura.carico .ap-entra:before{animation:none}}
+html:not(.ap-ok) #racconto .ri.fit:before,html:not(.ap-ok) #story .ph,html:not(.ap-ok) #story .blr{background-image:none!important}
 </style>
 <link rel="stylesheet" href="sv2.css">
+<script>/* le foto più in basso si scaricano dopo la ripresa d'ingresso, così il tasto Entra è pronto prima */window.__dopo=f=>{let d=0;const g=()=>{if(!d){d=1;f()}};if(window.__apOk)return g();addEventListener('apertura-ok',g,{once:true});setTimeout(g,9000)};__dopo(()=>document.documentElement.classList.add('ap-ok'));</script>
 <script>window.__signSVG='<img class="insegna-img" src="media/v4/insegna.webp" width="1386" height="368" alt="Semi di Vino · Ristorante Enoteca">';</script>
 <div id="loader"><span class="eyebrow" id="lKind">Ristorante</span><h1 id="lName"></h1><div class="bar"><i id="lBar"></i></div></div>
 <header class="brand gut"><b id="bName"></b><a href="#book">Prenota</a></header>
@@ -1980,8 +1981,8 @@ W.innerHTML=`<div class="mn-tabs" role="tablist" aria-label="Portate">${C.map((x
 const tabs=[...W.querySelectorAll('.mn-tab')],hero=W.querySelector('.mn-hero'),H=[...hero.querySelectorAll('img')],cap=hero.querySelector('.mn-cap'),cnt=hero.querySelector('.mn-count'),
  head=W.querySelector('.mn-head'),list=W.querySelector('.mn-list'),B=[...bgL.querySelectorAll('i')];
 let ck=-1,dk=0,hf=0,bf=0;
-const wide=matchMedia('(min-width:901px) and (orientation:landscape)').matches,BGS=(S.menuBg||[]).map(x=>wide?(x.d||x.m):x.m);BGS.forEach(u=>{const i=new Image();i.src=u});
-S.menu.forEach(m=>{const i=new Image();i.src=imgOf(m)});
+const wide=matchMedia('(min-width:901px) and (orientation:landscape)').matches,BGS=(S.menuBg||[]).map(x=>wide?(x.d||x.m):x.m);__dopo(()=>BGS.forEach(u=>{const i=new Image();i.src=u}));
+__dopo(()=>S.menu.forEach(m=>{const i=new Image();i.src=imgOf(m)}));
 const swapBg=src=>{const cur=B[bf];if(cur.dataset.s===src)return;bf^=1;const n=B[bf];n.style.backgroundImage=`url('${src}')`;n.dataset.s=src;n.classList.add('on');cur.classList.remove('on')};
 const setDish=j=>{const it=C[ck].items;dk=(j+it.length)%it.length;const m0=it[dk],src=cbg(C[ck].c)||imgOf(it[0]),m=it.find(x=>x.image===src)||m0;
  if(H[hf].getAttribute('src')!==src){const old=H[hf];hf^=1;const n=H[hf];n.src=src;n.alt=m.name;requestAnimationFrame(()=>{n.classList.add('on');old.classList.remove('on')})}
@@ -1991,7 +1992,7 @@ const setCourse=(k,focus)=>{if(k===ck)return;ck=(k+C.length)%C.length;const x=C[
  tabs.forEach((t,i)=>{t.setAttribute('aria-selected',i===ck);t.tabIndex=i===ck?0:-1});
  const t=tabs[ck],tb=t.parentElement;tb.scrollTo({left:t.offsetLeft-tb.clientWidth/2+t.offsetWidth/2,behavior:'smooth'});if(focus)t.focus();
  head.querySelector('i').textContent=String(ck+1).padStart(2,'0');head.querySelector('h3').textContent=x.c;head.querySelector('span').textContent=x.items.length+(x.items.length>1?' proposte':' proposta');
- list.innerHTML=x.items.map((m,i)=>`<li class="mn-item" style="--d:${i}"><button type="button" data-i="${i}"><img class="mn-th" src="${imgOf(m)}" alt=""><span><span class="mn-nm">${esc(m.name)}${m.tag?`<i class="tg">${m.tag==='casa'?(window.SITE_LANG==='en'?'House':'Della casa'):(window.SITE_LANG==='en'?'Seasonal':'Di stagione')}</i>`:''}</span><span class="mn-ds">${esc(m.desc||'')}</span></span><span class="mn-pr">${pr(m)}</span></button></li>`).join('');
+ list.innerHTML=x.items.map((m,i)=>`<li class="mn-item" style="--d:${i}"><button type="button" data-i="${i}"><img class="mn-th" src="${imgOf(m)}" alt="" loading="lazy" decoding="async"><span><span class="mn-nm">${esc(m.name)}${m.tag?`<i class="tg">${m.tag==='casa'?(window.SITE_LANG==='en'?'House':'Della casa'):(window.SITE_LANG==='en'?'Seasonal':'Di stagione')}</i>`:''}</span><span class="mn-ds">${esc(m.desc||'')}</span></span><span class="mn-pr">${pr(m)}</span></button></li>`).join('');
  head.classList.remove('anim');list.classList.remove('anim');void list.offsetWidth;head.classList.add('anim');list.classList.add('anim');
  hf=hf;const bi=x.items.findIndex(m=>imgOf(m)===cbg(x.c));setDish(bi>=0?bi:0);if(BGS.length)swapBg(BGS[ck%BGS.length])};
 tabs.forEach(t=>{t.addEventListener('click',()=>setCourse(+t.dataset.k));
@@ -2111,7 +2112,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
   glow=R.querySelector('.glow'),bar=R.querySelector('.bar'),num=R.querySelector('#stN'),frz=R.querySelector('.frz'),frzb=R.querySelector('.frzb');
  R.style.setProperty('--fz',`url(${S.storyFreeze||''})`);
  const c=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),eo=v=>{v=c(v);return 1-Math.pow(1-v,3)},io=v=>{v=c(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2};
- L.forEach(x=>{const im=new Image();im.src=mob?x.m:(x.d||x.m)});
+ __dopo(()=>L.forEach(x=>{const im=new Image();im.src=mob?x.m:(x.d||x.m)}));
  let mx=0,my=0,tx=0,ty=0;if(!mob)addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)},{passive:true});
  let cur=-1;
  const pinEl=R.querySelector('.pin');
@@ -2166,7 +2167,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const mob=matchMedia('(max-width:900px),(orientation:portrait)').matches,EN=window.SITE_LANG==='en';
  const L=D.slides,N=L.length,DUR=(D.seconds||8)*1000;
- R.innerHTML=L.map(x=>x.video?`<div class="ri rv"><video muted playsinline preload="auto" poster="${x.m||x.d}" src="${x.video}"></video></div>`:`<div class="ri${x.fit?' fit':''}"${x.fit?` style="--bg:url('${mob?(x.m||x.d):(x.d||x.m)}')"`:''}><img src="${mob?(x.m||x.d):(x.d||x.m)}" alt=""></div>`).join('')+
+ R.innerHTML=L.map(x=>x.video?`<div class="ri rv"><video muted playsinline preload="auto" poster="${x.m||x.d}" src="${x.video}"></video></div>`:`<div class="ri${x.fit?' fit':''}"${x.fit?` style="--bg:url('${mob?(x.m||x.d):(x.d||x.m)}')"`:''}><img src="${mob?(x.m||x.d):(x.d||x.m)}" alt="" loading="lazy" decoding="async"></div>`).join('')+
   L.map(x=>`<p class="rq">${esc(EN&&x.en?x.en:x.t)}</p>`).join('')+
   `<div class="rbt"><button type="button" data-s="-1" aria-label="${EN?'Previous':'Precedente'}">‹</button><span class="rn"></span><button type="button" data-s="1" aria-label="${EN?'Next':'Successiva'}">›</button></div>`;
  const I=[...R.querySelectorAll('.ri')],Q=[...R.querySelectorAll('.rq')],num=R.querySelector('.rn');
@@ -2205,7 +2206,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
  const rp=document.createElement('div');rp.className='rpb';rp.innerHTML='<i></i>';R.appendChild(rp);window.__rpb=rp.querySelector('i');
  R.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.target.closest('button'))st(e.clientX,e.clientY)});addEventListener('pointerup',e=>{if(e.pointerType==='mouse')en(e.clientX,e.clientY)});
  addEventListener('keydown',e=>{if(!vis)return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
- L.forEach(x=>{const im=new Image();im.src=mob?(x.m||x.d):(x.d||x.m)});
+ __dopo(()=>L.forEach(x=>{const im=new Image();im.src=mob?(x.m||x.d):(x.d||x.m)}));
  new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis){if(cur<0)show(0);else t0=performance.now()-pause;if(!raf)raf=requestAnimationFrame(tick)}else pause=performance.now()-t0}),{threshold:.35}).observe(R)})();
 </script>
 <script>
@@ -2263,7 +2264,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Semi di Vino","servesCuisine":["Italiana","Enoteca"],"priceRange":"€€","telephone":"+39 392 747 4596","address":{"@type":"PostalAddress","streetAddress":"Via Alessandria 230/232/234","addressLocality":"Roma","postalCode":"00198","addressCountry":"IT"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"12:30","closes":"15:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"18:00","closes":"24:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"18:00","closes":"01:00"}],"acceptsReservations":"True"}</script>
 <script>
 (()=>{const S=window.SITE,I=S.info||{},EN=window.SITE_LANG==='en',$=q=>document.querySelector(q);
- const mono=cls=>`<img class="cp-mono cp-logo ${cls||''}" src="media/v4/logo.png" alt="" aria-hidden="true">`;
+ const mono=cls=>`<img class="cp-mono cp-logo ${cls||''}" src="media/v4/logo.png" alt="" aria-hidden="true" loading="lazy" decoding="async">`;
  /* favicon col monogramma */
  const fv=document.createElement('link');fv.rel='icon';fv.href="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#0f0b0a" stroke="#d39a5c" stroke-width="2"/><text x="32" y="41" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="25" fill="#d39a5c">SV</text></svg>');document.head.appendChild(fv);
  /* monogramma nell'intestazione */
@@ -2320,9 +2321,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
    <span class="ap-mo">${EN?'Wine bar &amp; kitchen':'Enoteca con cucina'}</span>
    <h1 class="ap-sign">${SIGN}</h1>
    <span class="ap-via">Via Alessandria 230 · Roma</span>
-   <button type="button" class="ap-entra" aria-label="${EN?'Step inside':'Entra'}">
-    <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="t" cx="50" cy="50" r="48"/><circle class="c" cx="50" cy="50" r="48"/></svg>
-    <span>${EN?'Enter':'Entra'}</span></button>
+   <button type="button" class="ap-entra"><span class="ap-or" aria-hidden="true">❦</span><span class="ap-lb">${EN?'Come in':'Entra'}</span><span class="ap-or r" aria-hidden="true">❦</span><i class="ap-ld" aria-hidden="true"></i></button>
   </div>
   <button type="button" class="ap-salta">${EN?'Skip':'Salta'}</button>
   <div class="ap-bar" aria-hidden="true"><i></i></div>
@@ -2353,8 +2352,8 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
    else txt=EN?'Closed · back '+DE[s.dow]+' at '+hh(s.at):'Chiusi · ci vediamo '+DI[s.dow]+' alle '+hh(s.at)}
   const el=a.querySelector('.ap-status');el.textContent=txt;if(s&&!s.open)el.classList.add('closed')}catch(_){}
  /* LA RIPRESA: parte al tocco di "Entra" e va da sola */
- const sg=a.querySelector('.ap-stage'),cv=sg.querySelector('canvas'),cx=cv.getContext('2d',{alpha:false}),fu=a.querySelector('.ap-fuori'),btn=a.querySelector('.ap-entra'),ring=btn.querySelector('.c');
- const N=140,WIDE=matchMedia('(min-aspect-ratio:1/1)').matches,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,D=WIDE?5000:4400,FU=.9;
+ const sg=a.querySelector('.ap-stage'),cv=sg.querySelector('canvas'),cx=cv.getContext('2d',{alpha:false}),fu=a.querySelector('.ap-fuori'),btn=a.querySelector('.ap-entra'),ld=btn.querySelector('.ap-ld');
+ const N=140,WIDE=matchMedia('(min-aspect-ratio:1/1)').matches,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,D=4000,FU=.9;
  const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)};
  /* computer: il video verticale riempie lo schermo e l'inquadratura segue la scena */
  const KP=[[0,0.47],[0.101,0.5],[0.374,0.5],[0.576,0.45],[0.77,0.4],[0.906,0.3],[0.971,0.22],[1,0.2]];
@@ -2364,15 +2363,19 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
  const size=()=>{const d=Math.min(devicePixelRatio||1,WIDE?1.5:2),r=sg.getBoundingClientRect();cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high'};
  const blit=(im,py,al)=>{const W=cv.width,H=cv.height,k=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;cx.globalAlpha=al;cx.drawImage(im,(W-w)/2,WIDE?(H-h)*py:(H-h)/2,w,h)};
  const near=i=>{for(let d=0;d<N;d++){if(i-d>=0&&ok[i-d])return i-d;if(i+d<N&&ok[i+d])return i+d}return -1};
- const draw=f=>{const i=Math.floor(f),t=f-i,j=near(i);if(j<0)return;const py=apy(f/(N-1));blit(fr[j],py,1);
-  const k=near(Math.min(N-1,i+1));if(t>.01&&k>j)blit(fr[k],py,t);cx.globalAlpha=1;sg.classList.add('pronto')};
+ const draw=f=>{let lo=Math.floor(f),hi=Math.min(N-1,Math.ceil(f));while(lo>0&&!ok[lo])lo--;while(hi<N-1&&!ok[hi])hi++;
+  if(!ok[lo])lo=hi;if(!ok[hi])hi=lo;if(!ok[lo])return;const py=apy(f/(N-1));blit(fr[lo],py,1);
+  const t=hi>lo?(f-lo)/(hi-lo):0;if(t>.01)blit(fr[hi],py,t);cx.globalAlpha=1;sg.classList.add('pronto')};
  /* tutti i fotogrammi si scaricano mentre si guarda la facciata: il cerchio del tasto si riempie */
- const ord=[];for(let s=8;s>=1;s=s>>1)for(let i=0;i<N;i+=s)if(!ord.includes(i))ord.push(i);
- let q=0,want=false,state='intro';
- const done=()=>{nOk++;ring.style.strokeDashoffset=(301.6*(1-nOk/N)).toFixed(1);if(nOk>=N){a.classList.add('carico');if(want)run()}};
- const one=()=>{if(q>=ord.length)return;const i=ord[q++],im=new Image();im.decoding='async';
+ /* prima un fotogramma ogni 4 (basta per partire), poi tutti gli altri in ordine, così arrivano prima di dove passa la ripresa */
+ const ord=[];for(let i=0;i<N;i+=4)ord.push(i);for(let i=0;i<N;i++)if(i%4)ord.push(i);
+ let q=0,want=false,state='intro';const NEED=Math.ceil(N/4);let ready=false;
+ const done=()=>{nOk++;const pr=Math.min(1,nOk/NEED);ld.style.transform='scaleX('+pr.toFixed(3)+')';
+  if(!ready&&nOk>=NEED){ready=true;a.classList.add('carico');if(want)run()}
+  if(nOk>=N&&!window.__apOk){window.__apOk=1;dispatchEvent(new Event('apertura-ok'))}};
+ const one=()=>{if(q>=ord.length)return;const i=ord[q++],im=new Image();im.decoding='async';try{im.fetchPriority='high'}catch(_){}
   im.onload=()=>{const f=()=>{fr[i]=im;ok[i]=true;if(state==='intro'&&i===0)draw(0);done();one()};im.decode?im.decode().then(f,f):f()};im.onerror=()=>{done();one()};im.src=url(i)};
- size();addEventListener('resize',()=>{size();if(state==='intro')draw(0)});for(let k=0;k<5;k++)one();
+ size();addEventListener('resize',()=>{size();if(state==='intro')draw(0)});for(let k=0;k<8;k++)one();
  const fuIm=new Image();fuIm.src=WIDE?'media/fuori_d.webp':'media/fuori_m.webp';
  /* durante la ripresa la pagina resta ferma */
  const lock=on=>{document.documentElement.style.overflow=on?'hidden':'';const L=window.__lenis;if(L){on?L.stop():L.start()}};
@@ -2380,13 +2383,13 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
  const run=()=>{if(state!=='intro')return;state='play';want=false;a.classList.remove('wait');a.classList.add('play');lock(true);scrollTo(0,0);
   if(RM){draw(N-1);fine();return}
   let t0=0;const step=t=>{if(state!=='play')return;if(!t0)t0=t;const k=cl((t-t0)/D);
-   /* velocità quasi costante, con partenza e arrivo morbidi */
-   const e=.75*k+.25*(.5-.5*Math.cos(Math.PI*k));draw(e*(N-1));
+   /* parte tranquilla e accelera verso la fine, come un vero ingresso */
+   const e=.28*k+.72*k*k;draw(e*(N-1));
    a.style.setProperty('--prog',e.toFixed(4));
    if(k>=FU&&!a.classList.contains('fu'))a.classList.add('fu');
    if(k<1)requestAnimationFrame(step);else setTimeout(fine,250)};
   requestAnimationFrame(step)};
- btn.addEventListener('click',()=>{if(state!=='intro')return;if(nOk>=N||RM)run();else{want=true;a.classList.add('wait')}});
+ btn.addEventListener('click',()=>{if(state!=='intro')return;if(ready||RM)run();else{want=true;a.classList.add('wait')}});
  a.querySelector('.ap-salta').addEventListener('click',()=>{draw(N-1);fine()});
  /* "Scopri" porta alle carte */
  a.querySelector('.ap-giu').addEventListener('click',e=>{const c=document.getElementById('carte');if(c){e.preventDefault();c.scrollIntoView({behavior:RM?'auto':'smooth'})}});
