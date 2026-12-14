@@ -83,6 +83,14 @@ window.SV2 = {
     benvenuti: { it: 'Benvenuti da Semi di Vino', en: 'Welcome to Semi di Vino' }
   },
 
+  /* ---------- I VINI (titolo e piccola descrizione sopra le foto delle bottiglie) ---------- */
+  vini: {
+    titolo: { it: 'I vini', en: 'The wines' },
+    testo: { it: 'Vini di piccoli produttori. Al calice, ogni giorno una selezione diversa.', en: 'Wines from small producers. By the glass, a different selection every day.' },
+    /* foto che scorrono: per cambiarle metti qui i file delle bottiglie */
+    foto: ['media/v6/S1s.webp', 'media/v6/R2s.webp', 'media/v5s/G03.webp', 'media/v6/R1s.webp', 'media/v5s/G05.webp']
+  },
+
   /* ---------- LE TRE CARTE ---------- */
   carte: {
     titolo: { it: 'Pesca una carta', en: 'Pick a card' },
@@ -105,8 +113,8 @@ window.SV2 = {
         titolo: { it: 'I vini', en: 'The wines' },
         num: 'II',
         testo: { it: 'Vini di piccoli produttori. Al calice, ogni giorno una selezione diversa.', en: 'Wines from small producers. By the glass, a different selection every day.' },
-        bottone: { it: 'Cucina e vini', en: 'Food & wine' },
-        link: '#menu', portata: 'Vini'
+        bottone: { it: 'I nostri vini', en: 'Our wines' },
+        link: '#vini'
       },
       {
         img: 'media/sv2/marchio/carta-appeso.webp', w: 900, h: 1570, colore: '#e3c8b2',
@@ -179,8 +187,7 @@ window.SV2 = {
     frasi: [
       { it: 'Ricette di famiglia, cucina di stagione.', en: 'Family recipes, seasonal cooking.' },
       { it: 'Il menu segue il mercato e cambia spesso.', en: 'The menu follows the market and changes often.' },
-      { it: 'Ogni giorno qualche piatto fuori carta, che ti raccontiamo al tavolo.', en: 'Every day a few off-menu dishes, which we tell you about at the table.' },
-      { it: 'Vini al calice e in bottiglia, da piccoli produttori.', en: 'Wines by the glass and by the bottle, from small producers.' }
+      { it: 'Ogni giorno qualche piatto fuori carta, che ti raccontiamo al tavolo.', en: 'Every day a few off-menu dishes, which we tell you about at the table.' }
     ],
     bottone: { it: 'Prenota un tavolo', en: 'Book a table' },
     mascotte: 'media/sv2/marchio/madonna.gif',

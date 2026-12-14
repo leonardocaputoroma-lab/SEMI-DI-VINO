@@ -38,7 +38,8 @@ window.SITE = {
     eyebrow: 'La nostra storia', seconds: 5,
     slides: [
       { d: 'media/v3/S1_d.jpg', m: 'media/v3/S1_d.jpg', t: 'Nel cuore di Trieste-Salario, dove il vino artigianale incontra la buona cucina.', en: 'In the heart of Trieste-Salario, where craft wine meets good food.' },
-      { d: 'media/v3/S2_d.jpg', m: 'media/v3/S2_d.jpg', t: 'Ogni dettaglio è figlio delle nostre passioni.', en: 'Every detail comes from our passions.' },
+      { d: 'media/v6/R1.webp', m: 'media/v6/R1.webp', fit: true, t: 'Ogni dettaglio è figlio delle nostre passioni.', en: 'Every detail comes from our passions.' },
+      { d: 'media/v6/R2.webp', m: 'media/v6/R2.webp', fit: true, t: '', en: '' },
       { d: 'media/v3/S3_d.jpg', m: 'media/v3/S3_d.jpg', t: 'Una cucina sincera, di tradizione familiare.', en: 'Honest cooking, rooted in family tradition.' },
       { d: 'media/v3/S4b.jpg', m: 'media/v3/S4b.jpg', fit: true, t: 'Un’esperienza autentica, conviviale, vera.', en: 'An authentic, convivial, genuine experience.' }
     ]
