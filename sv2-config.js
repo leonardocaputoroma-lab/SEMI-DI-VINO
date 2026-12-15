@@ -88,7 +88,7 @@ window.SV2 = {
     titolo: { it: 'I vini', en: 'The wines' },
     testo: { it: 'Vini di piccoli produttori. Al calice, ogni giorno una selezione diversa.', en: 'Wines from small producers. By the glass, a different selection every day.' },
     /* foto che scorrono: per cambiarle metti qui i file delle bottiglie */
-    foto: ['media/v6/S1s.webp', 'media/v6/R2s.webp', 'media/v5s/G03.webp', 'media/v6/R1s.webp', 'media/v5s/G05.webp']
+    foto: ['media/v6/S1s.webp', 'media/v6/R2s.webp', 'media/v5s/G03.webp', 'media/v5s/G05.webp']
   },
 
   /* ---------- LE TRE CARTE ---------- */
@@ -185,9 +185,7 @@ window.SV2 = {
     titolo: { it: 'La nostra cucina', en: 'Our kitchen' },
     /* per ora al posto del menu scritto ci sono queste frasi (il menu completo si rimette più avanti) */
     frasi: [
-      { it: 'Ricette di famiglia, cucina di stagione.', en: 'Family recipes, seasonal cooking.' },
-      { it: 'Il menu segue il mercato e cambia spesso.', en: 'The menu follows the market and changes often.' },
-      { it: 'Ogni giorno qualche piatto fuori carta, che ti raccontiamo al tavolo.', en: 'Every day a few off-menu dishes, which we tell you about at the table.' }
+      { it: 'Ricette di famiglia e cucina di stagione. Piatti sinceri, come a casa.', en: 'Family recipes and seasonal cooking. Honest dishes, just like home.' }
     ],
     bottone: { it: 'Prenota un tavolo', en: 'Book a table' },
     mascotte: 'media/sv2/marchio/madonna.gif',
