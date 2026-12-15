@@ -85,8 +85,13 @@ window.SV2 = {
 
   /* ---------- I VINI (titolo e piccola descrizione sopra le foto delle bottiglie) ---------- */
   vini: {
-    titolo: { it: 'I vini', en: 'The wines' },
-    testo: { it: 'Vini di piccoli produttori. Al calice, ogni giorno una selezione diversa.', en: 'Wines from small producers. By the glass, a different selection every day.' },
+    titolo: { it: 'I nostri vini', en: 'Our wines' },
+    motto: { it: 'Ti consigliamo la bottiglia giusta.', en: 'We’ll point you to the right bottle.' },
+    /* breve descrizione */
+    frasi: [
+      { it: 'Vini naturali di piccoli produttori, alle pareti e nel calice.', en: 'Natural wines from small producers, on the walls and in your glass.' },
+      { it: 'Al calice, ogni giorno una selezione diversa.', en: 'By the glass, a different selection every day.' }
+    ],
     /* foto che scorrono: per cambiarle metti qui i file delle bottiglie */
     foto: ['media/v6/S1s.webp', 'media/v6/R2s.webp', 'media/v5s/G03.webp', 'media/v5s/G05.webp']
   },

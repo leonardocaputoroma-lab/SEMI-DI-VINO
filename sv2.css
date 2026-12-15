@@ -83,45 +83,45 @@ html body #carte .rigira{position:relative;z-index:1;border:0;background:none;pa
 }
 
 /* ---------- MENU ---------- */
-#menu{--foc:var(--blu);background:var(--crema);color:var(--nero);padding:clamp(76px,13vh,150px) var(--gut)}
-#menu .menu-in{max-width:1000px;margin:0 auto}
-#menu .fumetto{position:relative;display:inline-block;margin:clamp(24px,5vh,42px) 0 18px;background:#fff;border:3px solid var(--nero);border-radius:16px;padding:clamp(14px,3vw,26px);box-shadow:5px 5px 0 var(--bordeaux)}
-html body #menu .sv2-motto{font:400 clamp(1.7rem,6.4vw,2.8rem)/1.06 var(--script)!important;letter-spacing:0!important;text-transform:none!important;color:var(--bordeaux)!important;text-shadow:none!important}
-html body #menu .nota{margin:0 0 22px;font:400 1rem/1.5 var(--testo)!important;letter-spacing:0!important;text-transform:none!important;color:var(--nero)!important;text-shadow:none!important;max-width:60ch}
-#menu .fascia-sc{margin:6px calc(var(--gut)*-1) 26px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
-#menu .fascia-sc::-webkit-scrollbar{display:none}
-#menu .fascia{position:relative;display:flex;gap:18px;width:max-content;padding:30px var(--gut) 22px}
-#menu .fascia::before{content:"";position:absolute;left:0;right:0;top:12px;height:3px;background:var(--nero)}
-html body #menu .fascia button{position:relative;flex:none;margin-top:6px;width:clamp(150px,42vw,260px);aspect-ratio:4/5;padding:6px;border:3px solid var(--nero);border-radius:8px;overflow:visible;background:#fff;cursor:zoom-in;
+:is(#menu,#vini){--foc:var(--blu);background:var(--crema);color:var(--nero);padding:clamp(76px,13vh,150px) var(--gut)}
+:is(#menu,#vini) .menu-in{max-width:1000px;margin:0 auto}
+:is(#menu,#vini) .fumetto{position:relative;display:inline-block;margin:clamp(24px,5vh,42px) 0 18px;background:#fff;border:3px solid var(--nero);border-radius:16px;padding:clamp(14px,3vw,26px);box-shadow:5px 5px 0 var(--bordeaux)}
+html body :is(#menu,#vini) .sv2-motto{font:400 clamp(1.7rem,6.4vw,2.8rem)/1.06 var(--script)!important;letter-spacing:0!important;text-transform:none!important;color:var(--bordeaux)!important;text-shadow:none!important}
+html body :is(#menu,#vini) .nota{margin:0 0 22px;font:400 1rem/1.5 var(--testo)!important;letter-spacing:0!important;text-transform:none!important;color:var(--nero)!important;text-shadow:none!important;max-width:60ch}
+:is(#menu,#vini) .fascia-sc{margin:6px calc(var(--gut)*-1) 26px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+:is(#menu,#vini) .fascia-sc::-webkit-scrollbar{display:none}
+:is(#menu,#vini) .fascia{position:relative;display:flex;gap:18px;width:max-content;padding:30px var(--gut) 22px}
+:is(#menu,#vini) .fascia::before{content:"";position:absolute;left:0;right:0;top:12px;height:3px;background:var(--nero)}
+html body :is(#menu,#vini) .fascia button{position:relative;flex:none;margin-top:6px;width:clamp(150px,42vw,260px);aspect-ratio:4/5;padding:6px;border:3px solid var(--nero);border-radius:8px;overflow:visible;background:#fff;cursor:zoom-in;
   box-shadow:5px 5px 0 var(--bordeaux);rotate:var(--r,0deg);transition:rotate .35s,scale .35s}
-#menu .fascia button::after{content:"";position:absolute;left:50%;top:-22px;width:14px;height:34px;margin-left:-7px;background:var(--bordeaux);border:2.5px solid var(--nero);border-radius:4px;z-index:2}
-#menu .fascia button:nth-child(4n+1){--r:-1.6deg}
-#menu .fascia button:nth-child(4n+2){--r:1.2deg}
-#menu .fascia button:nth-child(4n+3){--r:-.8deg}
-#menu .fascia button:nth-child(4n+4){--r:1.8deg}
-#menu .fascia button:hover{rotate:0deg;scale:1.03}
-#menu .fascia img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
-#menu .tabs{display:inline-flex;border:2.5px solid var(--nero);border-radius:8px;overflow:hidden;box-shadow:4px 4px 0 var(--nero)}
-html body #menu .tabs button{min-height:48px;padding:.4em 1.4em;border:0;background:var(--carta);color:var(--nero);font:700 1.3rem/1 var(--display)!important;letter-spacing:.07em!important;text-transform:uppercase!important;cursor:pointer}
-#menu .tabs button+button{border-left:2.5px solid var(--nero)}
-html body #menu .tabs button[aria-selected="true"]{background:var(--bordeaux);color:var(--carta)}
-#menu .portate-nav{position:sticky;top:calc(var(--hh) + env(safe-area-inset-top,0px));z-index:5;margin:18px calc(var(--gut)*-1) 0;padding:10px var(--gut);background:var(--crema);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-#menu .portate-nav::-webkit-scrollbar{display:none}
-html body #menu .portate-nav a{flex:none;padding:8px 14px;border:2px solid var(--nero);border-radius:999px;color:var(--nero);font:500 .95rem var(--testo)!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none;white-space:nowrap;background:transparent}
-html body #menu .portate-nav a.on{background:var(--nero);color:var(--crema)}
-#menu .foglio{--foc:var(--oro);margin-top:14px;position:relative;color:var(--carta);border:4px solid var(--nero);border-radius:14px;box-shadow:7px 7px 0 var(--bordeaux);
+:is(#menu,#vini) .fascia button::after{content:"";position:absolute;left:50%;top:-22px;width:14px;height:34px;margin-left:-7px;background:var(--bordeaux);border:2.5px solid var(--nero);border-radius:4px;z-index:2}
+:is(#menu,#vini) .fascia button:nth-child(4n+1){--r:-1.6deg}
+:is(#menu,#vini) .fascia button:nth-child(4n+2){--r:1.2deg}
+:is(#menu,#vini) .fascia button:nth-child(4n+3){--r:-.8deg}
+:is(#menu,#vini) .fascia button:nth-child(4n+4){--r:1.8deg}
+:is(#menu,#vini) .fascia button:hover{rotate:0deg;scale:1.03}
+:is(#menu,#vini) .fascia img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
+:is(#menu,#vini) .tabs{display:inline-flex;border:2.5px solid var(--nero);border-radius:8px;overflow:hidden;box-shadow:4px 4px 0 var(--nero)}
+html body :is(#menu,#vini) .tabs button{min-height:48px;padding:.4em 1.4em;border:0;background:var(--carta);color:var(--nero);font:700 1.3rem/1 var(--display)!important;letter-spacing:.07em!important;text-transform:uppercase!important;cursor:pointer}
+:is(#menu,#vini) .tabs button+button{border-left:2.5px solid var(--nero)}
+html body :is(#menu,#vini) .tabs button[aria-selected="true"]{background:var(--bordeaux);color:var(--carta)}
+:is(#menu,#vini) .portate-nav{position:sticky;top:calc(var(--hh) + env(safe-area-inset-top,0px));z-index:5;margin:18px calc(var(--gut)*-1) 0;padding:10px var(--gut);background:var(--crema);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+:is(#menu,#vini) .portate-nav::-webkit-scrollbar{display:none}
+html body :is(#menu,#vini) .portate-nav a{flex:none;padding:8px 14px;border:2px solid var(--nero);border-radius:999px;color:var(--nero);font:500 .95rem var(--testo)!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none;white-space:nowrap;background:transparent}
+html body :is(#menu,#vini) .portate-nav a.on{background:var(--nero);color:var(--crema)}
+:is(#menu,#vini) .foglio{--foc:var(--oro);margin-top:14px;position:relative;color:var(--carta);border:4px solid var(--nero);border-radius:14px;box-shadow:7px 7px 0 var(--bordeaux);
   background:radial-gradient(120% 70% at 18% 0%,rgba(255,255,255,.07),transparent 60%),radial-gradient(90% 60% at 92% 100%,rgba(255,255,255,.05),transparent 60%),var(--bottiglia);padding:clamp(30px,6vw,60px) clamp(22px,5vw,60px)}
-#menu .foglio::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(247,239,216,.32);border-radius:8px;pointer-events:none}
-#menu .portata{margin-bottom:38px;scroll-margin-top:calc(var(--hh) + 70px)}
-#menu .portata:last-child{margin-bottom:0}
-html body #menu .portata h3{margin:0 0 10px;font:400 clamp(2.5rem,9.4vw,3.4rem)/1 var(--script)!important;letter-spacing:0!important;text-transform:none!important;color:var(--oro)!important;text-shadow:none!important;break-after:avoid}
-#menu .portata li{padding:9px 0;break-inside:avoid}
-#menu .riga{display:flex;align-items:baseline;gap:10px}
-html body #menu .riga .n{font:600 1.1rem/1.25 var(--testo)!important;letter-spacing:0!important;text-transform:none!important;color:var(--carta)}
-#menu .riga .punti{flex:1;min-width:18px;border-bottom:2px dotted rgba(247,239,216,.4);transform:translateY(-4px)}
-html body #menu .riga .p{font:700 1.3rem/1 var(--display)!important;letter-spacing:0!important;color:var(--oro);white-space:nowrap}
-html body #menu .portata .d{font:400 .98rem/1.4 var(--testo)!important;letter-spacing:0!important;text-transform:none!important;color:rgba(247,239,216,.78)!important;text-shadow:none!important;margin-top:2px;max-width:46ch}
-@media (min-width:860px){#menu .foglio .cols{columns:2;column-gap:clamp(40px,6vw,80px)}}
+:is(#menu,#vini) .foglio::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(247,239,216,.32);border-radius:8px;pointer-events:none}
+:is(#menu,#vini) .portata{margin-bottom:38px;scroll-margin-top:calc(var(--hh) + 70px)}
+:is(#menu,#vini) .portata:last-child{margin-bottom:0}
+html body :is(#menu,#vini) .portata h3{margin:0 0 10px;font:400 clamp(2.5rem,9.4vw,3.4rem)/1 var(--script)!important;letter-spacing:0!important;text-transform:none!important;color:var(--oro)!important;text-shadow:none!important;break-after:avoid}
+:is(#menu,#vini) .portata li{padding:9px 0;break-inside:avoid}
+:is(#menu,#vini) .riga{display:flex;align-items:baseline;gap:10px}
+html body :is(#menu,#vini) .riga .n{font:600 1.1rem/1.25 var(--testo)!important;letter-spacing:0!important;text-transform:none!important;color:var(--carta)}
+:is(#menu,#vini) .riga .punti{flex:1;min-width:18px;border-bottom:2px dotted rgba(247,239,216,.4);transform:translateY(-4px)}
+html body :is(#menu,#vini) .riga .p{font:700 1.3rem/1 var(--display)!important;letter-spacing:0!important;color:var(--oro);white-space:nowrap}
+html body :is(#menu,#vini) .portata .d{font:400 .98rem/1.4 var(--testo)!important;letter-spacing:0!important;text-transform:none!important;color:rgba(247,239,216,.78)!important;text-shadow:none!important;margin-top:2px;max-width:46ch}
+@media (min-width:860px){:is(#menu,#vini) .foglio .cols{columns:2;column-gap:clamp(40px,6vw,80px)}}
 
 /* foto ingrandita */
 #sv2lb{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(15,12,12,.94);color:#f7efd8}
@@ -140,11 +140,11 @@ html body #sv2lb button{position:absolute;width:52px;height:52px;border-radius:5
 }
 
 /* la nostra cucina: frasi al posto del menu scritto (22 novembre) */
-#menu .menu-in{text-align:center}
-#menu .frasi{display:grid;gap:clamp(18px,3vw,28px);max-width:760px;margin:clamp(30px,5vh,52px) auto 0}
-html body #menu .frasi li{font:700 clamp(1.7rem,5.6vw,2.6rem)/1.08 var(--display)!important;text-transform:uppercase!important;letter-spacing:.01em!important;color:var(--nero);text-wrap:balance}
-#menu .frasi li+li::before{content:"✦";display:block;margin:0 auto clamp(14px,2.4vw,22px);font-size:1rem;color:var(--bordeaux)}
-#menu .cucina-cta{margin-top:clamp(34px,6vh,56px)}
+:is(#menu,#vini) .menu-in{text-align:center}
+:is(#menu,#vini) .frasi{display:grid;gap:clamp(18px,3vw,28px);max-width:760px;margin:clamp(30px,5vh,52px) auto 0}
+html body :is(#menu,#vini) .frasi li{font:700 clamp(1.7rem,5.6vw,2.6rem)/1.08 var(--display)!important;text-transform:uppercase!important;letter-spacing:.01em!important;color:var(--nero);text-wrap:balance}
+:is(#menu,#vini) .frasi li+li::before{content:"✦";display:block;margin:0 auto clamp(14px,2.4vw,22px);font-size:1rem;color:var(--bordeaux)}
+:is(#menu,#vini) .cucina-cta{margin-top:clamp(34px,6vh,56px)}
 
 /* ===== 27 novembre: carte su fondo beige con il sole, retro delle carte rifatto, cucina su bordeaux ===== */
 #carte{background:#ebcb8b;color:var(--nero);padding:clamp(70px,12vh,140px) 0 clamp(70px,11vh,130px)}
@@ -189,15 +189,15 @@ html body .sv2 .dorso .rigira{border:0;background:none;padding:1.5cqw 3cqw;color
 @media (prefers-reduced-motion:reduce){#czoom .carta,#czoom .carta-in{transition:none}}
 
 /* --- la nostra cucina: bordeaux e beige, come l'insegna --- */
-#menu{--foc:var(--oro);background:var(--bordeaux);color:var(--carta);padding:clamp(80px,13vh,150px) var(--gut)}
-html body #menu .tit{color:var(--crema)!important}
-#menu .fumetto{box-shadow:5px 5px 0 var(--nero)}
-html body #menu .frasi li{color:var(--carta)}
-#menu .frasi li+li::before{color:var(--oro)}
-#menu .frasi li,#menu .cucina-cta,#menu .fumetto,html body #menu .tit{opacity:0;translate:0 26px;transition:opacity .9s ease,translate 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*.14s + .35s)}
-html body #menu .tit{transition-delay:0s}#menu .fumetto{transition-delay:.18s}#menu .cucina-cta{transition-delay:1s}
-#menu.in .frasi li,#menu.in .cucina-cta,#menu.in .fumetto,html body #menu.in .tit{opacity:1;translate:0 0}
-@media (prefers-reduced-motion:reduce){#menu .frasi li,#menu .cucina-cta,#menu .fumetto,html body #menu .tit{opacity:1;translate:none;transition:none}}
+:is(#menu,#vini){--foc:var(--oro);background:var(--bordeaux);color:var(--carta);padding:clamp(80px,13vh,150px) var(--gut)}
+html body :is(#menu,#vini) .tit{color:var(--crema)!important}
+:is(#menu,#vini) .fumetto{box-shadow:5px 5px 0 var(--nero)}
+html body :is(#menu,#vini) .frasi li{color:var(--carta)}
+:is(#menu,#vini) .frasi li+li::before{color:var(--oro)}
+:is(#menu,#vini) .frasi li,:is(#menu,#vini) .cucina-cta,:is(#menu,#vini) .fumetto,html body :is(#menu,#vini) .tit{opacity:0;translate:0 26px;transition:opacity .9s ease,translate 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*.14s + .35s)}
+html body :is(#menu,#vini) .tit{transition-delay:0s}:is(#menu,#vini) .fumetto{transition-delay:.18s}:is(#menu,#vini) .cucina-cta{transition-delay:1s}
+:is(#menu,#vini).in .frasi li,:is(#menu,#vini).in .cucina-cta,:is(#menu,#vini).in .fumetto,html body :is(#menu,#vini).in .tit{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){:is(#menu,#vini) .frasi li,:is(#menu,#vini) .cucina-cta,:is(#menu,#vini) .fumetto,html body :is(#menu,#vini) .tit{opacity:1;translate:none;transition:none}}
 
 /* festone girato: le punte salgono dalla sezione sotto (bordeaux) sopra la foto */
 .sv2-fest.sv2-fest-su{margin-top:-16px;margin-bottom:-1px;background-color:transparent;background-image:radial-gradient(circle at 50% 100%,var(--p) 11px,transparent 11.6px)}
