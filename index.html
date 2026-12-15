@@ -1531,7 +1531,7 @@ html body :is(#fasce,#fasceVini,#fasceFine,#fasceLocale) .row{contain:layout pai
 html body :is(#fasce,#fasceVini,#fasceFine,#fasceLocale) .tr{animation:fsScorri var(--dur,60s) linear infinite!important;animation-play-state:paused!important;will-change:transform;backface-visibility:hidden;transform:translate3d(0,0,0)}
 html body :is(#fasce,#fasceVini,#fasceFine,#fasceLocale) .row.b .tr{animation-direction:reverse!important}
 html body :is(#fasce,#fasceVini,#fasceFine,#fasceLocale).go.vis .tr{animation-play-state:running!important}
-@keyframes fsScorri{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes fsScorri{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-50% - var(--gp,14px)/2),0,0)}}
 @media (prefers-reduced-motion:reduce){html body :is(#fasce,#fasceVini,#fasceFine,#fasceLocale) .tr{animation:none!important}}
 /* ===== apertura col tasto "Entra" (13 dicembre): facciata pulita e simmetrica, ripresa automatica, finale sulla foto di fuori ===== */
 #apertura:after{opacity:1;transition:opacity 1.2s ease}
@@ -1629,7 +1629,8 @@ html body #fasceLocale{padding-top:clamp(20px,3vw,40px)}
 html body #fasceLocale img{cursor:default}
 html body #fasceFine{background:#1b1718;padding:clamp(26px,4vw,44px) 0}
 html body #fasceFine .row{height:clamp(170px,19vw,240px)}
-html body #fasceFine .tr{gap:clamp(12px,1.6vw,20px);align-items:center}
+html body #fasceFine{--gp:clamp(12px,1.6vw,20px)}
+html body #fasceFine .tr{gap:var(--gp);align-items:center}
 html body #fasceFine .tr img{box-sizing:border-box;height:calc(100% - 26px)!important;background:#f7efd8;padding:7px 7px 26px;border-radius:2px!important;box-shadow:0 6px 14px rgba(0,0,0,.5);rotate:-2deg}
 html body #fasceFine .tr img:nth-child(3n+2){rotate:1.6deg}
 html body #fasceFine .tr img:nth-child(3n){rotate:-.6deg}
@@ -2548,7 +2549,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
 })();
 </script>
 <script>
-(()=>{document.querySelectorAll('#fasce,#fasceVini,#fasceFine,#fasceLocale').forEach(f=>{if('IntersectionObserver'in window){new IntersectionObserver(es=>es.forEach(e=>f.classList.toggle('vis',e.isIntersecting)),{rootMargin:'100px'}).observe(f)}else f.classList.add('vis')});
+(()=>{
  /* il video d'ingresso, finito e fuori schermo, non deve lavorare */
  const e=document.getElementById('entra');if(e&&'IntersectionObserver'in window){new IntersectionObserver(es=>es.forEach(x=>{const v=e.querySelector('video');if(!x.isIntersecting&&v&&e.classList.contains('end'))try{v.pause()}catch(_){}}),{threshold:0}).observe(e)}
 })();
@@ -2581,7 +2582,9 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
    Ogni fila contiene le foto due volte: a metà ricomincia senza che si veda. Parte solo quando le foto sono pronte. */
 (()=>{const go=()=>{if(!document.getElementById('fasce'))return setTimeout(go,200);document.querySelectorAll('#fasce,#fasceVini,#fasceFine,#fasceLocale').forEach(F=>{
   const T=[...F.querySelectorAll('.tr')],ims=[...F.querySelectorAll('img')];
-  const avvia=()=>{T.forEach((t,i)=>{const w=t.scrollWidth/2;t.style.setProperty('--dur',(w/(i%2?8:9)).toFixed(1)+'s')});F.classList.add('go')};
+  /* velocità uguale e lenta per tutte le fasce: la durata si ricalcola quando le foto hanno la loro larghezza vera */
+  const durate=()=>T.forEach(t=>{const w=t.scrollWidth/2;if(w>200){const d=(w/14).toFixed(0)+'s';if(t.style.getPropertyValue('--dur')!==d)t.style.setProperty('--dur',d)}});
+  const avvia=()=>{durate();F.classList.add('go')};addEventListener('load',durate);addEventListener('resize',durate);[1500,4000,9000].forEach(ms=>setTimeout(durate,ms));
   Promise.all(ims.map(im=>(im.decode?im.decode():Promise.resolve()).catch(()=>{}))).then(avvia);setTimeout(()=>{if(!F.classList.contains('go'))avvia()},6000);
   new IntersectionObserver(es=>F.classList.toggle('vis',es[0].isIntersecting),{rootMargin:'200px 0px'}).observe(F)})};
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go()})();
