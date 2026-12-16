@@ -1636,6 +1636,14 @@ html body section#vini .fumetto{rotate:1.2deg}
 html body section:is(#menu,#vini) .frasi{margin-top:clamp(18px,3vh,30px);max-width:620px}
 html body section:is(#menu,#vini) .frasi li{font-size:clamp(1.15rem,3.6vw,1.6rem)!important;line-height:1.18!important;letter-spacing:.03em!important}
 html body section#vini{scroll-margin-top:40px}
+/* 16 dicembre: ingresso chiaro, senza veli scuri; prima immagine mai deformata o zoomata */
+html body #apertura:not(.end):after{opacity:0!important}
+html body #apertura:not(.end) .ap-vig{opacity:0!important}
+html body #apertura .ap-intro{background:none!important}
+html body #apertura .ap-stage canvas{filter:brightness(1.12) saturate(1.06)}
+#apertura .ap-stage .ap-prima{object-fit:cover;filter:brightness(1.12) saturate(1.06)}
+@media (min-aspect-ratio:1/1){#apertura .ap-stage .ap-prima{object-fit:contain;background:#2a1d16}}
+html body #apertura .ap-mo,html body #apertura .ap-via,html body #apertura .ap-scorri span{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.75)}
 </style>
 <link rel="stylesheet" href="sv2.css">
 <script>/* le foto più in basso si scaricano dopo la ripresa d'ingresso, così il tasto Entra è pronto prima */window.__dopo=f=>{let d=0;const g=()=>{if(!d){d=1;f()}};if(window.__apOk)return g();addEventListener('apertura-ok',g,{once:true});setTimeout(g,9000)};__dopo(()=>document.documentElement.classList.add('ap-ok'));</script>
@@ -2407,10 +2415,10 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
  const blit=(im,py,al)=>{const W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight;cx.globalAlpha=al;
   if(!WIDE||H/W>1.2){const k=Math.max(W/iw,H/ih),w=iw*k,h=ih*k;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);return}
   sc.height=Math.max(8,Math.round(48*H/W));const ks=Math.max(48/iw,sc.height/ih);sx.drawImage(im,(48-iw*ks)/2,(sc.height-ih*ks)/2,iw*ks,ih*ks);
-  cx.drawImage(sc,0,0,W,H);cx.fillStyle='rgba(10,6,4,.38)';cx.fillRect(0,0,W,H);
+  cx.drawImage(sc,0,0,W,H);cx.fillStyle='rgba(10,6,4,.12)';cx.fillRect(0,0,W,H);
   const k=H/ih,w=iw*k,x=(W-w)/2;cx.drawImage(im,x,0,w,H);
-  const f=Math.round(w*.08);let g=cx.createLinearGradient(x,0,x+f,0);g.addColorStop(0,'rgba(10,6,4,.55)');g.addColorStop(1,'rgba(10,6,4,0)');cx.fillStyle=g;cx.fillRect(x,0,f,H);
-  g=cx.createLinearGradient(x+w,0,x+w-f,0);g.addColorStop(0,'rgba(10,6,4,.55)');g.addColorStop(1,'rgba(10,6,4,0)');cx.fillStyle=g;cx.fillRect(x+w-f,0,f,H)};
+  const f=Math.round(w*.08);let g=cx.createLinearGradient(x,0,x+f,0);g.addColorStop(0,'rgba(10,6,4,.22)');g.addColorStop(1,'rgba(10,6,4,0)');cx.fillStyle=g;cx.fillRect(x,0,f,H);
+  g=cx.createLinearGradient(x+w,0,x+w-f,0);g.addColorStop(0,'rgba(10,6,4,.22)');g.addColorStop(1,'rgba(10,6,4,0)');cx.fillStyle=g;cx.fillRect(x+w-f,0,f,H)};
  const near=i=>{for(let d=0;d<N;d++){if(i-d>=0&&ok[i-d])return i-d;if(i+d<N&&ok[i+d])return i+d}return -1};
  const draw=f=>{let lo=Math.floor(f),hi=Math.min(N-1,Math.ceil(f));while(lo>0&&!ok[lo])lo--;while(hi<N-1&&!ok[hi])hi++;
   if(!ok[lo])lo=hi;if(!ok[hi])hi=lo;if(!ok[lo])return;const py=apy(f/(N-1));blit(fr[lo],py,1);
