@@ -93,7 +93,7 @@ window.SV2 = {
       { it: 'Al calice, ogni giorno una selezione diversa.', en: 'By the glass, a different selection every day.' }
     ],
     /* foto che scorrono: per cambiarle metti qui i file delle bottiglie */
-    foto: ['media/v6/S1s.webp', 'media/v6/R2s.webp', 'media/v5s/G03.webp', 'media/v5s/G05.webp']
+    foto: ['media/vini/terpin.webp', 'media/vini/heure-bleue.webp', 'media/vini/tschida.webp', 'media/vini/matassa.webp', 'media/vini/canlibero.webp', 'media/vini/jura.webp', 'media/vini/love-and-pif.webp', 'media/vini/panorama.webp', 'media/vini/botte.webp', 'media/vini/arbois.webp', 'media/vini/olla.webp']
   },
 
   /* ---------- LE TRE CARTE ---------- */
