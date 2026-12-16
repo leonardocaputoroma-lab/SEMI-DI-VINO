@@ -2506,10 +2506,10 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
  sec.innerHTML=innerWidth>1600?`<div class="row a">${row(P.concat(P))}</div>`:`<div class="row a">${row(P.slice(0,6).concat(P.slice(0,6)))}</div><div class="row b">${row(P.slice(6).concat(P.slice(6)))}</div>`;
  /* subito dopo l'ingresso: due fasce di foto del locale, una verso destra e una verso sinistra */
  {const fl=document.getElementById('fasceLocale');if(fl){/* 10 scene del locale tutte diverse: sopra 5, sotto altre 5 */
-  const L=['L01','L03','L06','L10','L08','FU','L02','L04','L05','L11'].map(x=>x==='FU'?'media/v6/FUs.webp':'media/v7/'+x+'.webp');
+  const L=['L03','L06','L10','L08','FU','L02','L04','L05','L11'].map(x=>x==='FU'?'media/v6/FUs.webp':'media/v7/'+x+'.webp');
   /* computer: una sola fascia con tutte le foto del locale; telefono: due fasce con foto diverse. Mai la stessa foto due volte sullo schermo */
   if(matchMedia('(min-aspect-ratio:1/1)').matches){fl.innerHTML=`<div class="row a">${row(L.concat(L))}</div>`}
-  else{const A1=L.slice(0,5),B1=L.slice(5);fl.innerHTML=`<div class="row a">${row(A1.concat(A1))}</div><div class="row b">${row(B1.concat(B1))}</div>`}}}
+  else{const A1=L.slice(0,4),B1=L.slice(4);fl.innerHTML=`<div class="row a">${row(A1.concat(A1))}</div><div class="row b">${row(B1.concat(B1))}</div>`}}}
  const ca=document.getElementById('carta');if(ca)ca.after(sec);
  /* i vini: piccola descrizione e sotto le foto che scorrono */
  const faiVini=()=>{const V=(window.SV2&&window.SV2.vini)||{},tx=v=>v?(EN?(v.en||v.it):v.it):'',F=V.foto||[];
@@ -2643,7 +2643,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
 (()=>{const go=()=>{if(!document.getElementById('fasce'))return setTimeout(go,200);document.querySelectorAll('#fasce,#fasceVini,#fasceFine,#fasceLocale').forEach(F=>{
   const T=[...F.querySelectorAll('.tr')],ims=[...F.querySelectorAll('img')];
   /* velocità uguale e lenta per tutte le fasce: la durata si ricalcola quando le foto hanno la loro larghezza vera */
-  const durate=()=>T.forEach(t=>{const w=t.scrollWidth/2;if(w<=200)return;const nd=w/21,od=parseFloat(t.style.getPropertyValue('--dur'))||0;
+  const durate=()=>T.forEach(t=>{const w=t.scrollWidth/2;if(w<=200)return;const nd=w/32,od=parseFloat(t.style.getPropertyValue('--dur'))||0;
    if(od&&Math.abs(nd-od)/od<.04)return;
    /* se la fila sta già scorrendo, cambia velocità senza far saltare le foto */
    const an=t.getAnimations()[0],pr=an&&od?((an.currentTime||0)/(od*1000))%1:0;t.style.setProperty('--dur',nd.toFixed(1)+'s');
