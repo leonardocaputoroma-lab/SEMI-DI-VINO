@@ -1677,6 +1677,13 @@ html body #apertura .ap-acts{margin-top:4px!important}
 html body :is(#fasce,#fasceVini,#fasceFine,#fasceLocale) .row{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 html body :is(#fasce,#fasceVini,#fasceFine,#fasceLocale) .row:active{cursor:grabbing}
 html body :is(#fasce,#fasceVini,#fasceFine,#fasceLocale) img{-webkit-user-drag:none;user-select:none}
+/* frecce piccolissime ai lati delle fasce: fanno capire che si può scorrere */
+html body :is(#fasce,#fasceVini,#fasceFine,#fasceLocale){position:relative}
+.fs-ar{all:unset;box-sizing:border-box;position:absolute;top:50%;z-index:3;width:30px;height:30px;margin-top:-15px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+ background:rgba(20,12,9,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid rgba(247,239,216,.28);opacity:.8;transition:opacity .25s,transform .25s}
+.fs-ar svg{width:7px;height:11px;fill:none;stroke:#f7efd8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fs-ar.sx{left:max(8px,env(safe-area-inset-left,0px))}.fs-ar.dx{right:max(8px,env(safe-area-inset-right,0px))}
+.fs-ar:hover{opacity:1;transform:scale(1.08)}.fs-ar:focus-visible{outline:2px solid #e2c9a1;outline-offset:2px;opacity:1}
 </style>
 <link rel="stylesheet" href="sv2.css">
 <script>/* le foto più in basso si scaricano dopo la ripresa d'ingresso, così il tasto Entra è pronto prima */window.__dopo=f=>{let d=0;const g=()=>{if(!d){d=1;f()}};if(window.__apOk)return g();addEventListener('apertura-ok',g,{once:true});setTimeout(g,9000)};__dopo(()=>document.documentElement.classList.add('ap-ok'));</script>
@@ -2498,7 +2505,8 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
  /* schermi molto larghi: una sola fascia con tutti i piatti, così nessuna foto compare due volte */
  sec.innerHTML=innerWidth>1600?`<div class="row a">${row(P.concat(P))}</div>`:`<div class="row a">${row(P.slice(0,6).concat(P.slice(0,6)))}</div><div class="row b">${row(P.slice(6).concat(P.slice(6)))}</div>`;
  /* subito dopo l'ingresso: due fasce di foto del locale, una verso destra e una verso sinistra */
- {const fl=document.getElementById('fasceLocale');if(fl){const L=['L01','L03','L06','L07','L08','L02','L04','L05','L09'].map(x=>'media/v7/'+x+'.webp');L.splice(5,0,'media/v6/FUs.webp');
+ {const fl=document.getElementById('fasceLocale');if(fl){/* 10 scene del locale tutte diverse: sopra 5, sotto altre 5 */
+  const L=['L01','L03','L06','L10','L08','FU','L02','L04','L05','L11'].map(x=>x==='FU'?'media/v6/FUs.webp':'media/v7/'+x+'.webp');
   /* computer: una sola fascia con tutte le foto del locale; telefono: due fasce con foto diverse. Mai la stessa foto due volte sullo schermo */
   if(matchMedia('(min-aspect-ratio:1/1)').matches){fl.innerHTML=`<div class="row a">${row(L.concat(L))}</div>`}
   else{const A1=L.slice(0,5),B1=L.slice(5);fl.innerHTML=`<div class="row a">${row(A1.concat(A1))}</div><div class="row b">${row(B1.concat(B1))}</div>`}}}
@@ -2512,7 +2520,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
    sec.after(vi);vi.after(fv)}};
  if(window.SV2)faiVini();else addEventListener('DOMContentLoaded',faiVini);
  /* per chiudere: una fascia di foto più piccola, prima del fondo pagina */
- {const ff=document.createElement('section');ff.id='fasceFine';ff.setAttribute('aria-hidden','true');const A=[];P.forEach((u,i)=>{A.push(u);const X=['media/v6/R1s.webp','media/v6/S4s.webp','media/v6/R2s.webp','media/v6/FUs.webp','media/v6/S1s.webp','media/v6/S3s.webp'];if(i%2&&X[(i-1)/2])A.push(X[(i-1)/2])});
+ {const ff=document.createElement('section');ff.id='fasceFine';ff.setAttribute('aria-hidden','true');const A=[];const X=['L05','L10','L03','L06','L11','L01'].map(x=>'media/v7/'+x+'.webp');P.forEach((u,i)=>{A.push(u);if(i%2&&X[(i-1)/2])A.push(X[(i-1)/2])});
   ff.innerHTML=`<div class="row b">${row(A.concat(A))}</div>`;const ft=document.getElementById('foot');if(ft)ft.before(ff)}
  if(!e)return;
  const ref=e.querySelector('.fineT');e.insertBefore(fs,ref);
@@ -2635,7 +2643,11 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
 (()=>{const go=()=>{if(!document.getElementById('fasce'))return setTimeout(go,200);document.querySelectorAll('#fasce,#fasceVini,#fasceFine,#fasceLocale').forEach(F=>{
   const T=[...F.querySelectorAll('.tr')],ims=[...F.querySelectorAll('img')];
   /* velocità uguale e lenta per tutte le fasce: la durata si ricalcola quando le foto hanno la loro larghezza vera */
-  const durate=()=>T.forEach(t=>{const w=t.scrollWidth/2;if(w>200){const d=(w/21).toFixed(0)+'s';if(t.style.getPropertyValue('--dur')!==d)t.style.setProperty('--dur',d)}});
+  const durate=()=>T.forEach(t=>{const w=t.scrollWidth/2;if(w<=200)return;const nd=w/21,od=parseFloat(t.style.getPropertyValue('--dur'))||0;
+   if(od&&Math.abs(nd-od)/od<.04)return;
+   /* se la fila sta già scorrendo, cambia velocità senza far saltare le foto */
+   const an=t.getAnimations()[0],pr=an&&od?((an.currentTime||0)/(od*1000))%1:0;t.style.setProperty('--dur',nd.toFixed(1)+'s');
+   if(an&&od){const a2=t.getAnimations()[0];if(a2)a2.currentTime=pr*nd*1000}});
   const avvia=()=>{durate();F.classList.add('go')};addEventListener('load',durate);addEventListener('resize',durate);[1500,4000,9000].forEach(ms=>setTimeout(durate,ms));
   Promise.all(ims.map(im=>(im.decode?im.decode():Promise.resolve()).catch(()=>{}))).then(avvia);setTimeout(()=>{if(!F.classList.contains('go'))avvia()},6000);
   new IntersectionObserver(es=>F.classList.toggle('vis',es[0].isIntersecting),{rootMargin:'200px 0px'}).observe(F)})};
@@ -2667,8 +2679,17 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
     if(Math.abs(v)<.05){raf=0;resume();return}an.currentTime=wrap(an.currentTime-dir*v*dt/L*D);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
   row.addEventListener('pointerup',end);row.addEventListener('pointercancel',end);row.addEventListener('lostpointercapture',end);
   row.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
-  row.addEventListener('dragstart',e=>e.preventDefault())};
- const scan=()=>document.querySelectorAll(SEL).forEach(f=>f.querySelectorAll('.row').forEach(prep));
+  row.addEventListener('dragstart',e=>e.preventDefault());
+  /* spinta dolce (frecce): sposta la fila di dx pixel in mezzo secondo, poi riprende */
+  row.__nudge=dx=>{const a=t.getAnimations()[0];if(!a||on)return;stopInertia();an=a;L=per();D=a.effect.getComputedTiming().duration;dir=getComputedStyle(t).animationDirection==='reverse'?-1:1;
+   t.style.setProperty('animation-play-state','paused','important');const s0=a.currentTime||0,ts=performance.now(),T0=520;
+   const step=now=>{const k=Math.min(1,(now-ts)/T0),e=1-Math.pow(1-k,3);a.currentTime=wrap(s0-dir*dx*e/L*D);if(k<1)raf=requestAnimationFrame(step);else{raf=0;resume()}};raf=requestAnimationFrame(step)}};
+ const freccia=f=>{if(f.querySelector('.fs-ar'))return;
+  const mk=(cls,lab,sg)=>{const b=document.createElement('button');b.type='button';b.className='fs-ar '+cls;b.setAttribute('aria-label',lab);
+   b.innerHTML='<svg viewBox="0 0 10 16" aria-hidden="true"><path d="'+(sg>0?'M2 2l6 6-6 6':'M8 2L2 8l6 6')+'"/></svg>';
+   b.addEventListener('click',e=>{e.stopPropagation();const w=Math.min(innerWidth*.6,420);f.querySelectorAll('.row').forEach(r=>r.__nudge&&r.__nudge(-sg*w))});f.appendChild(b)};
+  mk('sx','Foto precedenti',-1);mk('dx','Foto successive',1)};
+ const scan=()=>document.querySelectorAll(SEL).forEach(f=>{f.querySelectorAll('.row').forEach(prep);freccia(f)});
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(scan,500));else setTimeout(scan,500);
  setTimeout(scan,2500);
 })();
