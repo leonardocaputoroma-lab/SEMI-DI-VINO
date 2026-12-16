@@ -1673,6 +1673,10 @@ html body #apertura .ap-tag{max-width:26em}
 html body #apertura .ap-status{font-size:clamp(.95rem,3.6vw,1.15rem)!important;line-height:1.25!important;margin:2px 0!important}
 html body #apertura .ap-acts{margin-top:4px!important}
 @media (max-height:760px){html body #apertura .ap-fr{display:none}}
+/* fasce trascinabili */
+html body :is(#fasce,#fasceVini,#fasceFine,#fasceLocale) .row{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+html body :is(#fasce,#fasceVini,#fasceFine,#fasceLocale) .row:active{cursor:grabbing}
+html body :is(#fasce,#fasceVini,#fasceFine,#fasceLocale) img{-webkit-user-drag:none;user-select:none}
 </style>
 <link rel="stylesheet" href="sv2.css">
 <script>/* le foto più in basso si scaricano dopo la ripresa d'ingresso, così il tasto Entra è pronto prima */window.__dopo=f=>{let d=0;const g=()=>{if(!d){d=1;f()}};if(window.__apOk)return g();addEventListener('apertura-ok',g,{once:true});setTimeout(g,9000)};__dopo(()=>document.documentElement.classList.add('ap-ok'));</script>
@@ -2640,4 +2644,33 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
 <dialog id="sv2lb" aria-label="Foto"><img alt=""><button type="button" class="x">×</button><button type="button" class="pr">‹</button><button type="button" class="nx">›</button></dialog>
 <script src="sv2-config.js"></script>
 <script src="sv2.js"></script>
+<script>
+/* fasce di foto: si possono trascinare col dito o col mouse; al rilascio riprendono a scorrere da dove le lasci (con un po' di slancio) */
+(()=>{const SEL='#fasce,#fasceVini,#fasceFine,#fasceLocale';
+ const prep=row=>{if(row.__drag)return;row.__drag=1;const t=row.querySelector('.tr');if(!t)return;
+  let on=false,moved=false,x0=0,y0=0,t0=0,last=0,lastT=0,vel=0,an=null,L=1,D=1,dir=1,raf=0;
+  const per=()=>{const g=parseFloat(getComputedStyle(t).columnGap||getComputedStyle(t).gap)||14;return t.scrollWidth/2+g/2};
+  const wrap=v=>((v%D)+D)%D;
+  const stopInertia=()=>{if(raf){cancelAnimationFrame(raf);raf=0}};
+  const resume=()=>{t.style.removeProperty('animation-play-state')};
+  row.addEventListener('pointerdown',e=>{if(e.button>0)return;an=t.getAnimations()[0];if(!an)return;stopInertia();
+   L=per();D=an.effect.getComputedTiming().duration;dir=getComputedStyle(t).animationDirection==='reverse'?-1:1;
+   on=true;moved=false;x0=last=e.clientX;y0=e.clientY;lastT=performance.now();vel=0;t0=an.currentTime||0;
+   t.style.setProperty('animation-play-state','paused','important')},{passive:true});
+  row.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-x0;
+   if(!moved){if(Math.abs(dx)<6)return;if(Math.abs(e.clientY-y0)>Math.abs(dx)){on=false;resume();return}moved=true;try{row.setPointerCapture(e.pointerId)}catch(_){}}
+   const now=performance.now();vel=(e.clientX-last)/Math.max(1,now-lastT);last=e.clientX;lastT=now;
+   an.currentTime=wrap(t0-dir*dx/L*D)},{passive:true});
+  const end=()=>{if(!on)return;on=false;if(!moved){resume();return}
+   /* slancio: rallenta in circa mezzo secondo, poi riparte lo scorrimento normale */
+   let v=vel,pt=performance.now();const step=now=>{const dt=now-pt;pt=now;v*=Math.pow(.92,dt/16);
+    if(Math.abs(v)<.05){raf=0;resume();return}an.currentTime=wrap(an.currentTime-dir*v*dt/L*D);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+  row.addEventListener('pointerup',end);row.addEventListener('pointercancel',end);row.addEventListener('lostpointercapture',end);
+  row.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+  row.addEventListener('dragstart',e=>e.preventDefault())};
+ const scan=()=>document.querySelectorAll(SEL).forEach(f=>f.querySelectorAll('.row').forEach(prep));
+ if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(scan,500));else setTimeout(scan,500);
+ setTimeout(scan,2500);
+})();
+</script>
 </body></html>
