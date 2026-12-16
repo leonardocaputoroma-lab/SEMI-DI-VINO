@@ -1650,6 +1650,29 @@ html body #fasceVini{background:#83171c!important;padding:0 0 clamp(40px,7vh,80p
 html body #fasceVini .row{height:clamp(230px,24vw,330px)!important}
 html body #fasceVini .tr{gap:clamp(10px,1.2vw,16px)!important}
 html body #fasceVini img{border-radius:6px!important;box-shadow:0 10px 24px rgba(40,0,6,.45);outline:1px solid rgba(247,239,216,.18);outline-offset:-1px}
+/* 16 dicembre: foto finale intera (mai zoomata), "Benvenuti" sopra e tasti sotto */
+html body #apertura .ap-fuori{inset:auto!important;left:50%!important;top:50%;width:min(100vw,calc(var(--fh) * 1.5));aspect-ratio:3/2;height:auto;transform:translate(-50%,-50%)!important;
+ background:url(media/fuori_d.webp) center/cover no-repeat!important;filter:none!important;border-radius:0;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+#apertura{--fh:clamp(200px,48svh,640px)}
+@media (min-aspect-ratio:1/1){#apertura{--fh:clamp(240px,54svh,760px)}html body #apertura .ap-fuori{border-radius:6px}}
+html body #apertura.end:after{opacity:0!important}
+html body #apertura.end .ap-stage canvas,html body #apertura.end .ap-sfoc{opacity:0;transition:opacity .9s ease}
+html body #apertura .ap-stage{background:#120c09}
+html body #apertura .ap-fuori{display:none!important}
+#apertura .ap-gap{display:block;flex:0 0 auto;width:min(100vw,calc(var(--fh) * 1.5));aspect-ratio:3/2;margin:6px 0;background:url(media/fuori_d.webp) center/cover no-repeat;
+ box-shadow:0 18px 50px rgba(0,0,0,.55);opacity:0;transition:opacity .9s cubic-bezier(.4,0,.2,1);pointer-events:none}
+@media (min-aspect-ratio:1/1){#apertura .ap-gap{border-radius:6px}}
+#apertura.fu .ap-gap{opacity:1}
+html body #apertura .ap-wrap{padding-left:0!important;padding-right:0!important}
+html body #apertura .ap-wrap>:not(.ap-gap){margin-left:max(16px,env(safe-area-inset-left,0px));margin-right:max(16px,env(safe-area-inset-right,0px))}
+html body #apertura .ap-acts{width:min(520px,calc(100% - 32px))!important;max-width:none;box-sizing:border-box}
+html body #apertura .ap-wrap{gap:9px!important}
+html body #apertura .ap-sign2 img{width:min(380px,74vw)!important}
+@media (min-aspect-ratio:1/1){html body #apertura .ap-sign2 img{width:min(340px,26vw)!important}html body #apertura .ap-fr{display:none}}
+html body #apertura .ap-tag{max-width:26em}
+html body #apertura .ap-status{font-size:clamp(.95rem,3.6vw,1.15rem)!important;line-height:1.25!important;margin:2px 0!important}
+html body #apertura .ap-acts{margin-top:4px!important}
+@media (max-height:760px){html body #apertura .ap-fr{display:none}}
 </style>
 <link rel="stylesheet" href="sv2.css">
 <script>/* le foto più in basso si scaricano dopo la ripresa d'ingresso, così il tasto Entra è pronto prima */window.__dopo=f=>{let d=0;const g=()=>{if(!d){d=1;f()}};if(window.__apOk)return g();addEventListener('apertura-ok',g,{once:true});setTimeout(g,9000)};__dopo(()=>document.documentElement.classList.add('ap-ok'));</script>
@@ -2383,7 +2406,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
   <div class="ap-wrap">
    <em class="ap-bv ap-rv">${EN?'Welcome to':'Benvenuti da'}</em>
    <div class="ap-sign2 ap-rv">${SIGN}</div>
-   <i class="ap-ln ap-rv" aria-hidden="true"></i>
+   <i class="ap-gap" aria-hidden="true"></i>
    <p class="ap-tag ap-rv">${B.tagline||''}</p>
    <p class="ap-fr ap-rv">${EN?'Family recipes, seasonal cooking and wines from small producers.':'Ricette di famiglia, cucina di stagione e vini di piccoli produttori.'}</p>
    <div class="ap-status ap-rv"></div>
@@ -2435,13 +2458,17 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
  const done=()=>{nOk++;if(nOk>=N&&!window.__apOk){window.__apOk=1;dispatchEvent(new Event('apertura-ok'))}};
  const one=()=>{if(q>=ord.length)return;const i=ord[q++],im=new Image();im.decoding='async';try{im.fetchPriority='high'}catch(_){}
   im.onload=()=>{const f=()=>{fr[i]=im;ok[i]=true;paint(cur);done();one()};im.decode?im.decode().then(f,f):f()};im.onerror=()=>{done();one()};im.src=url(i)};
+ /* la foto di fuori va intera nello spazio tra "Benvenuti" (sopra) e i tasti (sotto) */
+ const gapEl=a.querySelector('.ap-gap');
+ const posFu=()=>{if(!gapEl)return;const g=gapEl.getBoundingClientRect(),st=sg.getBoundingClientRect();fu.style.top=(g.top-st.top+g.height/2)+'px'};
+ addEventListener('resize',posFu);setTimeout(posFu,300);setTimeout(posFu,1500);
  const fuIm=new Image();fuIm.src=WIDE?'media/fuori_d.webp':'media/fuori_m.webp';
  const prog=()=>{const r=tr.getBoundingClientRect(),sp=tr.offsetHeight-innerHeight;return sp>0?cl(-r.top/sp):1};
  function paint(p){const k=cl((p-PA)/(PB-PA));
   /* parte tranquilla e accelera verso la fine, come un vero ingresso */
   const e=.3*k+.7*Math.pow(k,2);draw(e*(N-1));a.style.setProperty('--prog',e.toFixed(4));
   const st=p<.012?'':p<PB-.02?'play':p<PB+.03?'play fu':'fu end';
-  if(st!==stato){stato=st;a.classList.toggle('play',st.includes('play'));a.classList.toggle('fu',st.includes('fu'));a.classList.toggle('end',st.includes('end'));wrap.inert=!st.includes('end')}}
+  if(st!==stato){stato=st;posFu();a.classList.toggle('play',st.includes('play'));a.classList.toggle('fu',st.includes('fu'));a.classList.toggle('end',st.includes('end'));wrap.inert=!st.includes('end')}}
  let lt=0;function loop(t){raf=0;const dt=Math.min(.05,(t-(lt||t))/1000)||.016;lt=t;cur+=(tgt-cur)*(RM?1:1-Math.exp(-dt/.14));if(Math.abs(tgt-cur)<.0002)cur=tgt;paint(cur);if(cur!==tgt)raf=requestAnimationFrame(loop);else lt=0}
  const go=()=>{tgt=prog();if(!raf)raf=requestAnimationFrame(loop)};
  size();addEventListener('resize',()=>{size();go()});for(let k=0;k<8;k++)one();
@@ -2464,17 +2491,20 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
  const row=(L)=>{const im=L.map(s=>{const g=s.includes('FUs')?[1140,760]:(GS[s.slice(-8,-5)]||[608,760]);return `<img src="${s}" width="${g[0]}" height="${g[1]}" alt="" loading="lazy" decoding="async">`}).join('');return `<div class="tr">${im}</div>`};
  const fs=document.createElement('div');fs.className='fs';fs.setAttribute('aria-hidden','true');
  const sec=document.createElement('section');sec.id='fasce';sec.setAttribute('aria-hidden','true');
- sec.innerHTML=`<div class="row a">${row(P.slice(0,6).concat(P.slice(0,6)))}</div><div class="row b">${row(P.slice(6).concat(P.slice(6)))}</div>`;
+ /* schermi molto larghi: una sola fascia con tutti i piatti, così nessuna foto compare due volte */
+ sec.innerHTML=innerWidth>1600?`<div class="row a">${row(P.concat(P))}</div>`:`<div class="row a">${row(P.slice(0,6).concat(P.slice(0,6)))}</div><div class="row b">${row(P.slice(6).concat(P.slice(6)))}</div>`;
  /* subito dopo l'ingresso: due fasce di foto del locale, una verso destra e una verso sinistra */
- {const fl=document.getElementById('fasceLocale'),v='media/v6/',g='media/v5s/';if(fl){const A1=[v+'S4s.webp',v+'R1s.webp',v+'FUs.webp',v+'S3s.webp',g+'G13.webp'],B1=[v+'R2s.webp',g+'G03.webp',v+'S1s.webp',g+'G05.webp',g+'G13.webp'];
-  const A2=A1.concat(A1),B2=B1.concat(B1);fl.innerHTML=`<div class="row a">${row(A2.concat(A2))}</div><div class="row b">${row(B2.concat(B2))}</div>`}}
+ {const fl=document.getElementById('fasceLocale');if(fl){const L=['L01','L03','L06','L07','L08','L02','L04','L05','L09'].map(x=>'media/v7/'+x+'.webp');L.splice(5,0,'media/v6/FUs.webp');
+  /* computer: una sola fascia con tutte le foto del locale; telefono: due fasce con foto diverse. Mai la stessa foto due volte sullo schermo */
+  if(matchMedia('(min-aspect-ratio:1/1)').matches){fl.innerHTML=`<div class="row a">${row(L.concat(L))}</div>`}
+  else{const A1=L.slice(0,5),B1=L.slice(5);fl.innerHTML=`<div class="row a">${row(A1.concat(A1))}</div><div class="row b">${row(B1.concat(B1))}</div>`}}}
  const ca=document.getElementById('carta');if(ca)ca.after(sec);
  /* i vini: piccola descrizione e sotto le foto che scorrono */
  const faiVini=()=>{const V=(window.SV2&&window.SV2.vini)||{},tx=v=>v?(EN?(v.en||v.it):v.it):'',F=V.foto||[];
   if(F.length){const vi=document.createElement('section');vi.id='vini';vi.className='sv2';
    vi.innerHTML=`<div class="menu-in"><h2 class="tit">${tx(V.titolo)}</h2>${V.motto?`<div class="fumetto"><p class="sv2-motto">${tx(V.motto)}</p></div>`:''}<ul class="frasi">${(V.frasi||[]).map((f,i)=>`<li style="--i:${i}">${tx(f)}</li>`).join('')}</ul></div>`;
    if('IntersectionObserver'in window)new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){vi.classList.add('in');o.unobserve(vi)}}),{threshold:.18}).observe(vi);else vi.classList.add('in');
-   const fv=document.createElement('section');fv.id='fasceVini';fv.setAttribute('aria-hidden','true');const F2=F.concat(F);fv.innerHTML=`<div class="row a">${row(F2.concat(F2))}</div>`;
+   const fv=document.createElement('section');fv.id='fasceVini';fv.setAttribute('aria-hidden','true');fv.innerHTML=`<div class="row a">${row(F.concat(F))}</div>`;
    sec.after(vi);vi.after(fv)}};
  if(window.SV2)faiVini();else addEventListener('DOMContentLoaded',faiVini);
  /* per chiudere: una fascia di foto più piccola, prima del fondo pagina */
@@ -2601,7 +2631,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
 (()=>{const go=()=>{if(!document.getElementById('fasce'))return setTimeout(go,200);document.querySelectorAll('#fasce,#fasceVini,#fasceFine,#fasceLocale').forEach(F=>{
   const T=[...F.querySelectorAll('.tr')],ims=[...F.querySelectorAll('img')];
   /* velocità uguale e lenta per tutte le fasce: la durata si ricalcola quando le foto hanno la loro larghezza vera */
-  const durate=()=>T.forEach(t=>{const w=t.scrollWidth/2;if(w>200){const d=(w/14).toFixed(0)+'s';if(t.style.getPropertyValue('--dur')!==d)t.style.setProperty('--dur',d)}});
+  const durate=()=>T.forEach(t=>{const w=t.scrollWidth/2;if(w>200){const d=(w/21).toFixed(0)+'s';if(t.style.getPropertyValue('--dur')!==d)t.style.setProperty('--dur',d)}});
   const avvia=()=>{durate();F.classList.add('go')};addEventListener('load',durate);addEventListener('resize',durate);[1500,4000,9000].forEach(ms=>setTimeout(durate,ms));
   Promise.all(ims.map(im=>(im.decode?im.decode():Promise.resolve()).catch(()=>{}))).then(avvia);setTimeout(()=>{if(!F.classList.contains('go'))avvia()},6000);
   new IntersectionObserver(es=>F.classList.toggle('vis',es[0].isIntersecting),{rootMargin:'200px 0px'}).observe(F)})};
