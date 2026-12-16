@@ -8,7 +8,7 @@ window.SITE = {
     hello: 'Buonasera! Sono il concierge di Semi di Vino. Per quale sera e quante persone cerchi un tavolo?' },
   theme: { ink: '#150b0c', ivory: '#e8d3b0', dim: '#c4a983', accent: '#e2c9a1', wine: '#8a2232' },
   demoNotice: '',
-  footer: 'Semi di Vino · Via Alessandria 230, Roma · Trieste',
+  footer: 'Semi di Vino è gestito da Antica Gelateria Artigiana Srl · P.IVA 04880131000 · Via Alessandria 232/234, 00198 Roma',
 
   info: {
     address: 'Via Alessandria 230/232/234, Roma · Trieste',
@@ -137,5 +137,5 @@ if (window.matchMedia && matchMedia('(min-aspect-ratio: 1/1)').matches) {
   var D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   S.info.hours.forEach(function (h, i) { h[0] = D[i]; });
   S.booking.title = 'Book your table';
-  S.footer = 'Semi di Vino · Via Alessandria 230, Rome · Trieste';
+  S.footer = 'Semi di Vino is run by Antica Gelateria Artigiana Srl · VAT 04880131000 · Via Alessandria 232/234, 00198 Rome';
 })();
