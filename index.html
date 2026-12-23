@@ -2460,7 +2460,12 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
   const f=Math.round(w*.08);let g=cx.createLinearGradient(x,0,x+f,0);g.addColorStop(0,'rgba(10,6,4,.22)');g.addColorStop(1,'rgba(10,6,4,0)');cx.fillStyle=g;cx.fillRect(x,0,f,H);
   g=cx.createLinearGradient(x+w,0,x+w-f,0);g.addColorStop(0,'rgba(10,6,4,.22)');g.addColorStop(1,'rgba(10,6,4,0)');cx.fillStyle=g;cx.fillRect(x+w-f,0,f,H)};
  const near=i=>{for(let d=0;d<N;d++){if(i-d>=0&&ok[i-d])return i-d;if(i+d<N&&ok[i+d])return i+d}return -1};
- const draw=f=>{let lo=Math.floor(f),hi=Math.min(N-1,Math.ceil(f));while(lo>0&&!ok[lo])lo--;while(hi<N-1&&!ok[hi])hi++;
+ /* computer: niente video verticale con i lati sfocati. Si vede la foto vera di fuori a tutto schermo, nitida, e scorrendo ci si avvicina piano all'ingresso */
+ const PC=WIDE&&innerHeight/innerWidth<=1.2;
+ const drawPC=f=>{if(!fuIm.complete||!fuIm.naturalWidth)return;const W=cv.width,H=cv.height,iw=fuIm.naturalWidth,ih=fuIm.naturalHeight,e=f/(N-1),z=1+.2*sm(e);
+  const k=Math.max(W/iw,H/ih)*z,w=iw*k,h=ih*k,fx=.5,fy=.62,x=W*.5-w*fx+(w-W)*0*0,y=H*.5-h*fy;
+  cx.globalAlpha=1;cx.drawImage(fuIm,cl(x,W-w,0),cl(y,H-h,0),w,h);const d=.62*sm((e-.72)/.28);if(d>0){cx.fillStyle='rgba(10,6,4,'+d.toFixed(3)+')';cx.fillRect(0,0,W,H)}sg.classList.add('pronto')};
+ const draw=f=>{if(PC){drawPC(f);return}let lo=Math.floor(f),hi=Math.min(N-1,Math.ceil(f));while(lo>0&&!ok[lo])lo--;while(hi<N-1&&!ok[hi])hi++;
   if(!ok[lo])lo=hi;if(!ok[hi])hi=lo;if(!ok[lo])return;const py=apy(f/(N-1));blit(fr[lo],py,1);
   const t=hi>lo?(f-lo)/(hi-lo):0;if(t>.01)blit(fr[hi],py,t);cx.globalAlpha=1;sg.classList.add('pronto')};
  /* i fotogrammi si scaricano mentre si guarda la facciata: prima uno ogni 4, poi tutti gli altri in ordine */
@@ -2482,12 +2487,21 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
   if(st!==stato){stato=st;posFu();a.classList.toggle('play',st.includes('play'));a.classList.toggle('fu',st.includes('fu'));a.classList.toggle('end',st.includes('end'));wrap.inert=!st.includes('end')}}
  let lt=0;function loop(t){raf=0;const dt=Math.min(.05,(t-(lt||t))/1000)||.016;lt=t;cur+=(tgt-cur)*(RM?1:1-Math.exp(-dt/.14));if(Math.abs(tgt-cur)<.0002)cur=tgt;paint(cur);if(cur!==tgt)raf=requestAnimationFrame(loop);else lt=0}
  const go=()=>{tgt=prog();if(!raf)raf=requestAnimationFrame(loop)};
- size();addEventListener('resize',()=>{size();go()});for(let k=0;k<8;k++)one();
+ size();addEventListener('resize',()=>{size();go()});if(PC){fuIm.onload=()=>{paint(cur);if(!window.__apOk){window.__apOk=1;dispatchEvent(new Event('apertura-ok'))}};if(fuIm.complete)fuIm.onload()}else for(let k=0;k<8;k++)one();
  addEventListener('scroll',go,{passive:true});go();
  /* toccando "Scorri per entrare" (o "Salta") la pagina scorre da sola */
  const vai=(pp,D)=>{const sp=tr.offsetHeight-innerHeight,y0=scrollY,y1=tr.getBoundingClientRect().top+scrollY+sp*pp,t0=performance.now();if(RM)D=0;const L=window.__lenis;
   if(L&&D){L.scrollTo(y1,{duration:D/1000,easing:x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,lock:true});return}
   const step=t=>{const k=D?cl((t-t0)/D):1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;scrollTo(0,y0+(y1-y0)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+ /* anche scorrendo veloce, ci si ferma un attimo sulla foto di fuori intera prima di andare avanti */
+ let passato=false,blocco=0;const yFine=()=>tr.getBoundingClientRect().top+scrollY+(tr.offsetHeight-innerHeight)*(PB+.07);
+ const ferma=()=>{const y=yFine(),L=window.__lenis;if(L&&L.scrollTo)L.scrollTo(y,{immediate:true,force:true});else scrollTo(0,y)};
+ const stop=e=>{if(blocco&&performance.now()<blocco&&e.cancelable)e.preventDefault()};
+ addEventListener('wheel',stop,{passive:false});addEventListener('touchmove',stop,{passive:false});
+ addEventListener('scroll',()=>{const y=yFine();
+  if(blocco){if(performance.now()<blocco){if(Math.abs(scrollY-y)>2)ferma()}else{blocco=0;passato=true}return}
+  if(!passato&&scrollY>y+4){blocco=performance.now()+1400;ferma()}
+  else if(passato&&prog()<PB-.15)passato=false},{passive:true});
  a.querySelector('.ap-scorri').addEventListener('click',()=>vai(PB+.07,3600));
  a.querySelector('.ap-salta').addEventListener('click',()=>vai(PB+.07,0));
  a.querySelector('.ap-giu').addEventListener('click',e=>{const c=document.getElementById('fasceLocale');if(c){e.preventDefault();c.scrollIntoView({behavior:RM?'auto':'smooth'})}});
