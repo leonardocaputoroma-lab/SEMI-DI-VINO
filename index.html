@@ -1684,6 +1684,46 @@ html body :is(#fasce,#fasceVini,#fasceFine,#fasceLocale){position:relative}
 .fs-ar svg{width:7px;height:11px;fill:none;stroke:#f7efd8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fs-ar.sx{left:max(8px,env(safe-area-inset-left,0px))}.fs-ar.dx{right:max(8px,env(safe-area-inset-right,0px))}
 .fs-ar:hover{opacity:1;transform:scale(1.08)}.fs-ar:focus-visible{outline:2px solid #e2c9a1;outline-offset:2px;opacity:1}
+
+/* computer: una sola foto di fuori, intera a tutto schermo; le scritte ci stanno sopra */
+html body #apertura.pc .ap-gap{visibility:hidden}
+html body #apertura.pc .ap-fuori{display:none}
+html body #apertura.pc.end:after{background:linear-gradient(180deg,rgba(8,6,4,.72),rgba(8,6,4,.25) 26%,transparent 42%,transparent 58%,rgba(8,6,4,.3) 72%,rgba(8,6,4,.8))!important}
+html body #apertura.pc .ap-vig{opacity:0!important}
+html body #apertura.pc.end .ap-stage canvas{opacity:1!important}
+html body #apertura.pc.end:after{opacity:1!important}
+
+#apertura .ap-lato{display:none}
+@media (min-aspect-ratio:4/3){
+ html body #apertura .ap-intro{display:none!important}
+ #apertura .ap-lato{display:flex;position:absolute;top:0;bottom:0;z-index:3;width:calc((100vw - 56.34svh)/2);box-sizing:border-box;padding:0 clamp(18px,3vw,56px);flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.2svh,22px);text-align:center;color:#e2c9a1;transition:opacity .6s ease}
+ #apertura .ap-lato.sx{left:0}#apertura .ap-lato.dx{right:0}
+ #apertura.fu .ap-lato{opacity:0;pointer-events:none}
+ #apertura .ap-lato img{width:min(100%,400px);height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
+ #apertura .ap-lmo,#apertura .ap-lvia,#apertura .ap-lst{font-family:var(--sv-sc);font-size:clamp(.72rem,1vw,.95rem);letter-spacing:.3em;text-transform:uppercase;color:#e2c9a1}
+ #apertura .ap-lst{letter-spacing:.14em;text-transform:none;font-size:clamp(.85rem,1.1vw,1.05rem);color:#f3e6cf;max-width:20em}
+ #apertura .ap-lfilo{display:block;width:1px;height:clamp(24px,5svh,48px);background:linear-gradient(#e2c9a1,transparent);opacity:.7}
+ #apertura .ap-lsc{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--sv-sc);font-size:clamp(.78rem,1.05vw,1rem);letter-spacing:.3em;text-transform:uppercase;color:#f3e6cf}
+ #apertura .ap-lsc b{font-weight:400;font-size:1.3em;animation:apGiu 1.8s ease-in-out infinite}
+ #apertura .ap-lb{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,300px);box-sizing:border-box;padding:14px 18px;border:1.5px solid rgba(226,201,161,.7);border-radius:40px;color:#f3e6cf;text-decoration:none;font-family:var(--sv-sc);font-size:clamp(.74rem,.95vw,.9rem);letter-spacing:.22em;text-transform:uppercase;transition:background .3s,color .3s}
+ #apertura .ap-lb.main{background:#e2c9a1;color:#3a0f14;border-color:#e2c9a1}
+ #apertura .ap-lb:hover,#apertura .ap-lsc:focus-visible,#apertura .ap-lb:focus-visible{background:#f3e6cf;color:#3a0f14;outline:none}
+ #apertura .ap-lb svg,#apertura .ap-ltel svg{width:18px;height:18px;flex:0 0 auto}
+ #apertura .ap-ltel{display:flex;align-items:center;gap:8px;color:#e2c9a1;text-decoration:none;font-family:var(--sv-sc);letter-spacing:.14em;font-size:clamp(.8rem,1vw,.95rem)}
+ #apertura .ap-ltel span{user-select:all}
+}
+@keyframes apGiu{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){#apertura .ap-lsc b{animation:none}}
+
+/* barra in alto (logo, nome, IT/EN, Prenota) visibile fin dall'inizio */
+html body.in-intro .brand a:not(.bl),html body.in-intro .brand a.bl,html body.in-intro .brand>*{opacity:1!important;pointer-events:auto!important;visibility:visible!important}
+html body.in-intro .brand{background:linear-gradient(180deg,rgba(10,8,6,.82),rgba(10,8,6,.45) 70%,rgba(10,8,6,0))!important;padding-bottom:22px!important}
+/* cucina e vini: titolo, frasi e fascia di foto entrano in uno schermo solo */
+html body #fasce{padding:clamp(10px,2svh,28px) 0!important}
+html body #fasceVini{padding:0 0 clamp(14px,2.6svh,36px)!important}
+html body #fasce .row{height:var(--rh,clamp(230px,27vw,380px))!important}
+html body #fasceVini .row{height:var(--rh,clamp(230px,24vw,330px))!important}
+html body :is(#menu,#vini){scroll-margin-top:0;padding-top:calc(env(safe-area-inset-top,0px) + clamp(74px,10svh,92px))!important}
 </style>
 <link rel="stylesheet" href="sv2.css">
 <script>/* le foto più in basso si scaricano dopo la ripresa d'ingresso, così il tasto Entra è pronto prima */window.__dopo=f=>{let d=0;const g=()=>{if(!d){d=1;f()}};if(window.__apOk)return g();addEventListener('apertura-ok',g,{once:true});setTimeout(g,9000)};__dopo(()=>document.documentElement.classList.add('ap-ok'));</script>
@@ -2453,18 +2493,16 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
  /* computer: la ripresa verticale resta nitida al centro (non viene allargata) e ai lati c'è la stessa scena sfocata e un po' più scura */
  const sc=document.createElement('canvas'),sx=sc.getContext('2d');sc.width=48;sc.height=27;
  const blit=(im,py,al)=>{const W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight;cx.globalAlpha=al;
-  if(!WIDE||H/W>1.2){const k=Math.max(W/iw,H/ih),w=iw*k,h=ih*k;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);return}
-  sc.height=Math.max(8,Math.round(48*H/W));const ks=Math.max(48/iw,sc.height/ih);sx.drawImage(im,(48-iw*ks)/2,(sc.height-ih*ks)/2,iw*ks,ih*ks);
-  cx.drawImage(sc,0,0,W,H);cx.fillStyle='rgba(10,6,4,.12)';cx.fillRect(0,0,W,H);
-  const k=H/ih,w=iw*k,x=(W-w)/2;cx.drawImage(im,x,0,w,H);
-  const f=Math.round(w*.08);let g=cx.createLinearGradient(x,0,x+f,0);g.addColorStop(0,'rgba(10,6,4,.22)');g.addColorStop(1,'rgba(10,6,4,0)');cx.fillStyle=g;cx.fillRect(x,0,f,H);
-  g=cx.createLinearGradient(x+w,0,x+w-f,0);g.addColorStop(0,'rgba(10,6,4,.22)');g.addColorStop(1,'rgba(10,6,4,0)');cx.fillStyle=g;cx.fillRect(x+w-f,0,f,H)};
+  if(!WIDE||H/W>1.2){const k=Math.max(W/iw,H/ih)*1.075,w=iw*k,h=ih*k;cx.drawImage(im,(W-w)/2,(H-h)*.12,w,h);return}
+  let g=cx.createRadialGradient(W/2,H/2,H*.2,W/2,H/2,W*.62);g.addColorStop(0,'#4a1218');g.addColorStop(1,'#1d090b');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  const k=H/ih,w=iw*k,x=(W-w)/2,z=1.075;cx.save();cx.beginPath();cx.rect(x,0,w,H);cx.clip();cx.drawImage(im,x-(w*z-w)/2,0,w*z,H*z);cx.restore();
+  if(al===1){cx.fillStyle='rgba(226,201,161,.55)';const t=Math.max(1,Math.round(H/700));cx.fillRect(x-t,0,t,H);cx.fillRect(x+w,0,t,H)}};
  const near=i=>{for(let d=0;d<N;d++){if(i-d>=0&&ok[i-d])return i-d;if(i+d<N&&ok[i+d])return i+d}return -1};
  /* computer: niente video verticale con i lati sfocati. Si vede la foto vera di fuori a tutto schermo, nitida, e scorrendo ci si avvicina piano all'ingresso */
- const PC=WIDE&&innerHeight/innerWidth<=1.2;
- const drawPC=f=>{if(!fuIm.complete||!fuIm.naturalWidth)return;const W=cv.width,H=cv.height,iw=fuIm.naturalWidth,ih=fuIm.naturalHeight,e=f/(N-1),z=1+.2*sm(e);
+ const PC=false;
+ const drawPC=f=>{if(!fuIm.complete||!fuIm.naturalWidth)return;const W=cv.width,H=cv.height,iw=fuIm.naturalWidth,ih=fuIm.naturalHeight,e=f/(N-1),z=1.1-.1*sm(e);
   const k=Math.max(W/iw,H/ih)*z,w=iw*k,h=ih*k,fx=.5,fy=.62,x=W*.5-w*fx+(w-W)*0*0,y=H*.5-h*fy;
-  cx.globalAlpha=1;cx.drawImage(fuIm,cl(x,W-w,0),cl(y,H-h,0),w,h);const d=.62*sm((e-.72)/.28);if(d>0){cx.fillStyle='rgba(10,6,4,'+d.toFixed(3)+')';cx.fillRect(0,0,W,H)}sg.classList.add('pronto')};
+  cx.globalAlpha=1;cx.drawImage(fuIm,cl(x,W-w,0),cl(y,H-h,0),w,h);sg.classList.add('pronto')};
  const draw=f=>{if(PC){drawPC(f);return}let lo=Math.floor(f),hi=Math.min(N-1,Math.ceil(f));while(lo>0&&!ok[lo])lo--;while(hi<N-1&&!ok[hi])hi++;
   if(!ok[lo])lo=hi;if(!ok[hi])hi=lo;if(!ok[lo])return;const py=apy(f/(N-1));blit(fr[lo],py,1);
   const t=hi>lo?(f-lo)/(hi-lo):0;if(t>.01)blit(fr[hi],py,t);cx.globalAlpha=1;sg.classList.add('pronto')};
@@ -2503,6 +2541,15 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
   if(!passato&&scrollY>y+4){blocco=performance.now()+1400;ferma()}
   else if(passato&&prog()<PB-.15)passato=false},{passive:true});
  a.querySelector('.ap-scorri').addEventListener('click',()=>vai(PB+.07,3600));
+ /* computer: ai lati della ripresa, a sinistra l'insegna e "scorri per entrare", a destra orario di oggi e tasti */
+ const vaiA=sel=>{passato=true;const el=document.querySelector(sel);if(!el)return;const L=window.__lenis;if(L&&L.scrollTo)L.scrollTo(el);else el.scrollIntoView({behavior:RM?'auto':'smooth'})};
+ const lsx=document.createElement('div');lsx.className='ap-lato sx';
+ lsx.innerHTML=`<span class="ap-lmo">${EN?'Wine bar &amp; kitchen':'Enoteca con cucina'}</span>${SIGN}<span class="ap-lvia">Via Alessandria 230 · Roma</span><i class="ap-lfilo" aria-hidden="true"></i><button type="button" class="ap-lsc">${EN?'Scroll to enter':'Scorri per entrare'}<b aria-hidden="true">↓</b></button>`;
+ const ldx=document.createElement('div');ldx.className='ap-lato dx';
+ ldx.innerHTML=`<span class="ap-lst"></span><a class="ap-lb main" href="#book">${ic.cal}<span>${EN?'Book a table':'Prenota un tavolo'}</span></a><a class="ap-lb" href="#menu">${EN?'Our kitchen':'La nostra cucina'}</a><a class="ap-lb" href="#vini">${EN?'Our wines':'I nostri vini'}</a><i class="ap-lfilo" aria-hidden="true"></i><a class="ap-ltel" href="tel:${tel}">${ic.tel}<span>${tel.replace(/^\+39(\d{3})(\d{3})(\d+)$/,'+39 $1 $2 $3')}</span></a>`;
+ a.append(lsx,ldx);ldx.querySelector('.ap-lst').textContent=a.querySelector('.ap-status').textContent;
+ lsx.querySelector('.ap-lsc').addEventListener('click',()=>vai(PB+.07,3600));
+ ldx.querySelectorAll('a[href^="#"]').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();vaiA(l.getAttribute('href'))}));
  a.querySelector('.ap-salta').addEventListener('click',()=>vai(PB+.07,0));
  a.querySelector('.ap-giu').addEventListener('click',e=>{const c=document.getElementById('fasceLocale');if(c){e.preventDefault();c.scrollIntoView({behavior:RM?'auto':'smooth'})}});
 })();
@@ -2662,7 +2709,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
    /* se la fila sta già scorrendo, cambia velocità senza far saltare le foto */
    const an=t.getAnimations()[0],pr=an&&od?((an.currentTime||0)/(od*1000))%1:0;t.style.setProperty('--dur',nd.toFixed(1)+'s');
    if(an&&od){const a2=t.getAnimations()[0];if(a2)a2.currentTime=pr*nd*1000}});
-  const avvia=()=>{durate();F.classList.add('go')};addEventListener('load',durate);addEventListener('resize',durate);[1500,4000,9000].forEach(ms=>setTimeout(durate,ms));
+  const avvia=()=>{durate();F.classList.add('go')};addEventListener('load',durate);addEventListener('resize',durate);addEventListener('fasce-fit',()=>setTimeout(durate,60));[1500,4000,9000].forEach(ms=>setTimeout(durate,ms));
   Promise.all(ims.map(im=>(im.decode?im.decode():Promise.resolve()).catch(()=>{}))).then(avvia);setTimeout(()=>{if(!F.classList.contains('go'))avvia()},6000);
   new IntersectionObserver(es=>F.classList.toggle('vis',es[0].isIntersecting),{rootMargin:'200px 0px'}).observe(F)})};
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go()})();
@@ -2707,5 +2754,18 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(scan,500));else setTimeout(scan,500);
  setTimeout(scan,2500);
 })();
+</script>
+<script>
+/* cucina e vini: la fascia di foto si adatta così sezione + fascia stanno in uno schermo */
+(()=>{const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+ const fit=()=>{if(!pr.isConnected)document.body.appendChild(pr);const VH=pr.offsetHeight||innerHeight;
+  [['menu','fasce'],['vini','fasceVini']].forEach(([a,b])=>{const A=document.getElementById(a),F=document.getElementById(b);if(!A||!F)return;
+   const R=F.querySelectorAll('.row'),n=R.length;if(!n)return;const c=getComputedStyle(F),g=parseFloat(c.rowGap)||0;
+   const extra=F.offsetHeight-[...R].reduce((t,r)=>t+r.offsetHeight,0);
+   const max=Math.min(380,Math.max(230,innerWidth*.27)),h=Math.floor((VH-A.offsetHeight-extra)/n);
+   F.style.setProperty('--rh',Math.max(110,Math.min(max,h))+'px')});
+  dispatchEvent(new Event('fasce-fit'))};
+ let w=0;const go=()=>{if(!document.querySelector('#fasce .row')||!document.querySelector('#fasceVini .row'))return setTimeout(go,250);fit();setTimeout(fit,900);setTimeout(fit,2500)};
+ addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;fit()}});addEventListener('load',()=>setTimeout(fit,300));go()})();
 </script>
 </body></html>
