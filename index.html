@@ -1724,6 +1724,10 @@ html body #fasceVini{padding:0 0 clamp(14px,2.6svh,36px)!important}
 html body #fasce .row{height:var(--rh,clamp(230px,27vw,380px))!important}
 html body #fasceVini .row{height:var(--rh,clamp(230px,24vw,330px))!important}
 html body :is(#menu,#vini){scroll-margin-top:0;padding-top:calc(env(safe-area-inset-top,0px) + clamp(74px,10svh,92px))!important}
+
+/* computer: a fine transizione la foto di fuori riempie tutto lo schermo */
+html body #apertura.pc .ap-stage:after{content:"";position:absolute;inset:0;background:url(media/fuori_d.webp) center 62%/cover no-repeat;opacity:0;transition:opacity .9s ease}
+html body #apertura.pc.fu .ap-stage:after{opacity:1}
 </style>
 <link rel="stylesheet" href="sv2.css">
 <script>/* le foto più in basso si scaricano dopo la ripresa d'ingresso, così il tasto Entra è pronto prima */window.__dopo=f=>{let d=0;const g=()=>{if(!d){d=1;f()}};if(window.__apOk)return g();addEventListener('apertura-ok',g,{once:true});setTimeout(g,9000)};__dopo(()=>document.documentElement.classList.add('ap-ok'));</script>
@@ -2494,12 +2498,12 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
  const sc=document.createElement('canvas'),sx=sc.getContext('2d');sc.width=48;sc.height=27;
  const blit=(im,py,al)=>{const W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight;cx.globalAlpha=al;
   if(!WIDE||H/W>1.2){const k=Math.max(W/iw,H/ih)*1.075,w=iw*k,h=ih*k;cx.drawImage(im,(W-w)/2,(H-h)*.12,w,h);return}
-  let g=cx.createRadialGradient(W/2,H/2,H*.2,W/2,H/2,W*.62);g.addColorStop(0,'#4a1218');g.addColorStop(1,'#1d090b');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  if(al===1){const g=cx.createRadialGradient(W/2,H/2,H*.2,W/2,H/2,W*.62);g.addColorStop(0,'#4a1218');g.addColorStop(1,'#1d090b');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
   const k=H/ih,w=iw*k,x=(W-w)/2,z=1.075;cx.save();cx.beginPath();cx.rect(x,0,w,H);cx.clip();cx.drawImage(im,x-(w*z-w)/2,0,w*z,H*z);cx.restore();
   if(al===1){cx.fillStyle='rgba(226,201,161,.55)';const t=Math.max(1,Math.round(H/700));cx.fillRect(x-t,0,t,H);cx.fillRect(x+w,0,t,H)}};
  const near=i=>{for(let d=0;d<N;d++){if(i-d>=0&&ok[i-d])return i-d;if(i+d<N&&ok[i+d])return i+d}return -1};
  /* computer: niente video verticale con i lati sfocati. Si vede la foto vera di fuori a tutto schermo, nitida, e scorrendo ci si avvicina piano all'ingresso */
- const PC=false;
+ const PC=false;if(WIDE&&innerHeight/innerWidth<=1.2)a.classList.add('pc');
  const drawPC=f=>{if(!fuIm.complete||!fuIm.naturalWidth)return;const W=cv.width,H=cv.height,iw=fuIm.naturalWidth,ih=fuIm.naturalHeight,e=f/(N-1),z=1.1-.1*sm(e);
   const k=Math.max(W/iw,H/ih)*z,w=iw*k,h=ih*k,fx=.5,fy=.62,x=W*.5-w*fx+(w-W)*0*0,y=H*.5-h*fy;
   cx.globalAlpha=1;cx.drawImage(fuIm,cl(x,W-w,0),cl(y,H-h,0),w,h);sg.classList.add('pronto')};
@@ -2564,7 +2568,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
  const fs=document.createElement('div');fs.className='fs';fs.setAttribute('aria-hidden','true');
  const sec=document.createElement('section');sec.id='fasce';sec.setAttribute('aria-hidden','true');
  /* schermi molto larghi: una sola fascia con tutti i piatti, così nessuna foto compare due volte */
- sec.innerHTML=innerWidth>1600?`<div class="row a">${row(P.concat(P))}</div>`:`<div class="row a">${row(P.slice(0,6).concat(P.slice(0,6)))}</div><div class="row b">${row(P.slice(6).concat(P.slice(6)))}</div>`;
+ sec.innerHTML=(innerWidth>=900&&innerWidth>innerHeight)?`<div class="row a">${row(P.concat(P))}</div>`:`<div class="row a">${row(P.slice(0,6).concat(P.slice(0,6)))}</div><div class="row b">${row(P.slice(6).concat(P.slice(6)))}</div>`;
  /* subito dopo l'ingresso: due fasce di foto del locale, una verso destra e una verso sinistra */
  {const fl=document.getElementById('fasceLocale');if(fl){/* 10 scene del locale tutte diverse: sopra 5, sotto altre 5 */
   const L=['L03','L06','L10','L08','FU','L02','L04','L05','L11'].map(x=>x==='FU'?'media/v6/FUs.webp':'media/v7/'+x+'.webp');
@@ -2762,7 +2766,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
   [['menu','fasce'],['vini','fasceVini']].forEach(([a,b])=>{const A=document.getElementById(a),F=document.getElementById(b);if(!A||!F)return;
    const R=F.querySelectorAll('.row'),n=R.length;if(!n)return;const c=getComputedStyle(F),g=parseFloat(c.rowGap)||0;
    const extra=F.offsetHeight-[...R].reduce((t,r)=>t+r.offsetHeight,0);
-   const max=Math.min(380,Math.max(230,innerWidth*.27)),h=Math.floor((VH-A.offsetHeight-extra)/n);
+   const max=n===1?600:Math.min(380,Math.max(230,innerWidth*.27)),h=Math.floor((VH-A.offsetHeight-extra)/n);
    F.style.setProperty('--rh',Math.max(110,Math.min(max,h))+'px')});
   dispatchEvent(new Event('fasce-fit'))};
  let w=0;const go=()=>{if(!document.querySelector('#fasce .row')||!document.querySelector('#fasceVini .row'))return setTimeout(go,250);fit();setTimeout(fit,900);setTimeout(fit,2500)};
