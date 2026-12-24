@@ -33,6 +33,16 @@ window.SITE = {
   ],
   interlude: null,
   story: [],
+  /* Dicono di noi: articolo di stampa mostrato prima della prenotazione */
+  press: {
+    source: 'Puntarella Rossa',
+    url: 'https://www.puntarellarossa.it/2026/10/16/enoteca-semi-di-vino-roma/',
+    date: '16 ottobre 2026', dateEn: '16 October 2026',
+    quote: 'un’enoteca con cucina di cui si parla ancora poco',
+    quoteEn: 'a wine bar with a kitchen that still gets talked about too little',
+    text: 'Puntarella Rossa ha raccontato i nostri tre anni in via Alessandria: i vini di piccoli produttori e una cucina fatta di ricette di famiglia e prodotti di stagione.',
+    textEn: 'Puntarella Rossa told the story of our three years in Via Alessandria: wines from small producers and a kitchen built on family recipes and seasonal produce.'
+  },
   /* racconto: foto che scorrono da sole + frasi che cambiano */
   racconto: null,
   menuBg: [ { m: 'media/v3/MENU_m.jpg', d: 'media/v3/MENU_d.jpg' } ],
