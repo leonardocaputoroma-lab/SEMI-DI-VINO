@@ -1695,8 +1695,7 @@ html body #apertura.pc.end:after{opacity:1!important}
 
 #apertura .ap-lato{display:none}
 @media (min-aspect-ratio:4/3){
- html body #apertura .ap-intro{display:none!important}
- #apertura .ap-lato{display:flex;position:absolute;top:0;bottom:0;z-index:3;width:calc((100vw - 56.34svh)/2);box-sizing:border-box;padding:0 clamp(18px,3vw,56px);flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.2svh,22px);text-align:center;color:#e2c9a1;transition:opacity .6s ease}
+ #apertura .ap-lato{display:none;position:absolute;top:0;bottom:0;z-index:3;width:calc((100vw - 56.34svh)/2);box-sizing:border-box;padding:0 clamp(18px,3vw,56px);flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.2svh,22px);text-align:center;color:#e2c9a1;transition:opacity .6s ease}
  #apertura .ap-lato.sx{left:0}#apertura .ap-lato.dx{right:0}
  #apertura.fu .ap-lato{opacity:0;pointer-events:none}
  #apertura .ap-lato img{width:min(100%,400px);height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
@@ -1741,6 +1740,11 @@ html body #voci.stampa .sunto{font-family:Georgia,'Times New Roman',serif;font-s
 #voci.stampa .leggi{display:inline-block;margin-top:clamp(20px,4vw,30px);padding:13px 26px;border-radius:40px;background:#83171c;color:#f6ecd6;text-decoration:none;font-family:var(--sv-sc);font-size:.86rem;letter-spacing:.22em;text-transform:uppercase;transition:background .3s}
 #voci.stampa .leggi:hover,#voci.stampa .leggi:focus-visible{background:#5e0f14;outline:2px solid #e2c9a1;outline-offset:3px}
 @media (prefers-reduced-motion:no-preference){#voci.stampa .ritaglio{transition:rotate .5s ease}#voci.stampa .ritaglio:hover{rotate:0deg}}
+
+/* computer: la facciata è chiara, le scritte piccole dell'inizio hanno un fondino scuro per leggersi */
+html body #apertura.pc .ap-mo,html body #apertura.pc .ap-via{background:rgba(24,10,10,.62);color:#f3e6cf;padding:9px 16px 9px;border-radius:40px;text-shadow:none;font-size:.8rem}
+html body #apertura.pc .ap-scorri span{background:rgba(24,10,10,.62);color:#f3e6cf;padding:11px 20px;border-radius:40px;text-shadow:none}
+html body #apertura.pc .ap-sign img{filter:drop-shadow(0 14px 34px rgba(0,0,0,.5))}
 </style>
 <link rel="stylesheet" href="sv2.css">
 <script>/* le foto più in basso si scaricano dopo la ripresa d'ingresso, così il tasto Entra è pronto prima */window.__dopo=f=>{let d=0;const g=()=>{if(!d){d=1;f()}};if(window.__apOk)return g();addEventListener('apertura-ok',g,{once:true});setTimeout(g,9000)};__dopo(()=>document.documentElement.classList.add('ap-ok'));</script>
@@ -2461,7 +2465,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
   map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'};
  const tel=I.phone||'+393927474596',maps=I.maps||'https://www.google.com/maps/dir/?api=1&destination=Semi+di+Vino+Via+Alessandria+230+Roma';
  const SIGN='<img src="media/v4/insegna.webp" alt="Semi di Vino, ristorante enoteca" width="1386" height="368">';
- a.innerHTML=`<div class="ap-stage"><img class="ap-prima" src="media/es4/001.webp" alt=""><canvas aria-hidden="true"></canvas><div class="ap-sfoc" aria-hidden="true"></div><div class="ap-fuori" aria-hidden="true"></div></div>
+ a.innerHTML=`<div class="ap-stage"><img class="ap-prima" src="media/${matchMedia('(min-aspect-ratio:1/1)').matches?'es5':'es4'}/001.webp" alt=""><canvas aria-hidden="true"></canvas><div class="ap-sfoc" aria-hidden="true"></div><div class="ap-fuori" aria-hidden="true"></div></div>
   <div class="ap-vig" aria-hidden="true"></div>
   <div class="ap-intro">
    <span class="ap-mo">${EN?'Wine bar &amp; kitchen':'Enoteca con cucina'}</span>
@@ -2499,28 +2503,26 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
   const el=a.querySelector('.ap-status');el.textContent=txt;if(s&&!s.open)el.classList.add('closed')}catch(_){}
  /* LA RIPRESA: si entra scorrendo, la ripresa segue il dito */
  const sg=a.querySelector('.ap-stage'),cv=sg.querySelector('canvas'),cx=cv.getContext('2d',{alpha:false}),fu=a.querySelector('.ap-fuori'),tr=document.getElementById('track');
- const N=140,WIDE=matchMedia('(min-aspect-ratio:1/1)').matches,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,PA=.03,PB=.86;
+ const WIDE=matchMedia('(min-aspect-ratio:1/1)').matches,N=WIDE?121:140,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,PA=.03,PB=.86;
  const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)};
  /* computer: il video verticale riempie lo schermo e l'inquadratura segue la scena */
  const KP=[[0,0.47],[0.101,0.5],[0.374,0.5],[0.576,0.45],[0.77,0.4],[0.906,0.3],[0.971,0.22],[1,0.2]];
  const apy=t=>{if(t<=0)return KP[0][1];for(let i=1;i<KP.length;i++){if(t<=KP[i][0]){const[p,x]=KP[i-1],[q,y]=KP[i],k=(t-p)/(q-p),e=k*k*(3-2*k);return x+(y-x)*e}}return KP[KP.length-1][1]};
  const fr=new Array(N),ok=new Array(N).fill(false);let nOk=0;
- const url=i=>'media/es4/'+String(i+1).padStart(3,'0')+'.webp';
+ const url=i=>'media/'+(WIDE?'es5':'es4')+'/'+String(i+1).padStart(3,'0')+'.webp';
  const size=()=>{const d=Math.min(devicePixelRatio||1,2),r=sg.getBoundingClientRect();cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high'};
  /* computer: la ripresa verticale resta nitida al centro (non viene allargata) e ai lati c'è la stessa scena sfocata e un po' più scura */
  const sc=document.createElement('canvas'),sx=sc.getContext('2d');sc.width=48;sc.height=27;
  const blit=(im,py,al)=>{const W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight;cx.globalAlpha=al;
-  if(!WIDE||H/W>1.2){const k=Math.max(W/iw,H/ih)*1.075,w=iw*k,h=ih*k;cx.drawImage(im,(W-w)/2,(H-h)*.12,w,h);return}
-  if(al===1){const g=cx.createRadialGradient(W/2,H/2,H*.2,W/2,H/2,W*.62);g.addColorStop(0,'#4a1218');g.addColorStop(1,'#1d090b');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
-  const k=H/ih,w=iw*k,x=(W-w)/2,z=1.075;cx.save();cx.beginPath();cx.rect(x,0,w,H);cx.clip();cx.drawImage(im,x-(w*z-w)/2,0,w*z,H*z);cx.restore();
-  if(al===1){cx.fillStyle='rgba(226,201,161,.55)';const t=Math.max(1,Math.round(H/700));cx.fillRect(x-t,0,t,H);cx.fillRect(x+w,0,t,H)}};
+  if(WIDE){const k=Math.max(W/iw,H/ih),w=iw*k,h=ih*k;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);return}
+  const k=Math.max(W/iw,H/ih)*1.075,w=iw*k,h=ih*k;cx.drawImage(im,(W-w)/2,(H-h)*.12,w,h)};
  const near=i=>{for(let d=0;d<N;d++){if(i-d>=0&&ok[i-d])return i-d;if(i+d<N&&ok[i+d])return i+d}return -1};
  /* computer: niente video verticale con i lati sfocati. Si vede la foto vera di fuori a tutto schermo, nitida, e scorrendo ci si avvicina piano all'ingresso */
  const PC=false;if(WIDE&&innerHeight/innerWidth<=1.2)a.classList.add('pc');
  const drawPC=f=>{if(!fuIm.complete||!fuIm.naturalWidth)return;const W=cv.width,H=cv.height,iw=fuIm.naturalWidth,ih=fuIm.naturalHeight,e=f/(N-1),z=1.1-.1*sm(e);
   const k=Math.max(W/iw,H/ih)*z,w=iw*k,h=ih*k,fx=.5,fy=.62,x=W*.5-w*fx+(w-W)*0*0,y=H*.5-h*fy;
   cx.globalAlpha=1;cx.drawImage(fuIm,cl(x,W-w,0),cl(y,H-h,0),w,h);sg.classList.add('pronto')};
- const draw=f=>{if(PC){drawPC(f);return}let lo=Math.floor(f),hi=Math.min(N-1,Math.ceil(f));while(lo>0&&!ok[lo])lo--;while(hi<N-1&&!ok[hi])hi++;
+ const draw=f=>{if(PC){drawPC(f);return}if(WIDE&&Number.isInteger(f)){const j=near(f);if(j<0)return;blit(fr[j],0,1);cx.globalAlpha=1;sg.classList.add('pronto');return}let lo=Math.floor(f),hi=Math.min(N-1,Math.ceil(f));while(lo>0&&!ok[lo])lo--;while(hi<N-1&&!ok[hi])hi++;
   if(!ok[lo])lo=hi;if(!ok[hi])hi=lo;if(!ok[lo])return;const py=apy(f/(N-1));blit(fr[lo],py,1);
   const t=hi>lo?(f-lo)/(hi-lo):0;if(t>.01)blit(fr[hi],py,t);cx.globalAlpha=1;sg.classList.add('pronto')};
  /* i fotogrammi si scaricano mentre si guarda la facciata: prima uno ogni 4, poi tutti gli altri in ordine */
@@ -2537,7 +2539,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
  const prog=()=>{const r=tr.getBoundingClientRect(),sp=tr.offsetHeight-innerHeight;return sp>0?cl(-r.top/sp):1};
  function paint(p){const k=cl((p-PA)/(PB-PA));
   /* parte tranquilla e accelera verso la fine, come un vero ingresso */
-  const e=.3*k+.7*Math.pow(k,2);draw(e*(N-1));a.style.setProperty('--prog',e.toFixed(4));
+  const e=.3*k+.7*Math.pow(k,2),ff=e*(N-1);draw(WIDE&&cur===tgt&&!raf?Math.round(ff):ff);/* computer: da fermi si vede un fotogramma solo, nitido */a.style.setProperty('--prog',e.toFixed(4));
   const st=p<.012?'':p<PB-.02?'play':p<PB+.03?'play fu':'fu end';
   if(st!==stato){stato=st;posFu();a.classList.toggle('play',st.includes('play'));a.classList.toggle('fu',st.includes('fu'));a.classList.toggle('end',st.includes('end'));wrap.inert=!st.includes('end')}}
  let lt=0;function loop(t){raf=0;const dt=Math.min(.05,(t-(lt||t))/1000)||.016;lt=t;cur+=(tgt-cur)*(RM?1:1-Math.exp(-dt/.14));if(Math.abs(tgt-cur)<.0002)cur=tgt;paint(cur);if(cur!==tgt)raf=requestAnimationFrame(loop);else lt=0}
@@ -2553,9 +2555,10 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
  const ferma=()=>{const y=yFine(),L=window.__lenis;if(L&&L.scrollTo)L.scrollTo(y,{immediate:true,force:true});else scrollTo(0,y)};
  const stop=e=>{if(blocco&&performance.now()<blocco&&e.cancelable)e.preventDefault()};
  addEventListener('wheel',stop,{passive:false});addEventListener('touchmove',stop,{passive:false});
- addEventListener('scroll',()=>{const y=yFine();
-  if(blocco){if(performance.now()<blocco){if(Math.abs(scrollY-y)>2)ferma()}else{blocco=0;passato=true}return}
-  if(!passato&&scrollY>y+4){blocco=performance.now()+1400;ferma()}
+ /* per 1,4 s la pagina resta ferma sulla foto di fuori: lo scorrimento morbido si mette in pausa e, a ogni fotogramma, la posizione viene tenuta lì */
+ const tieni=()=>{if(!blocco)return;const L=window.__lenis;if(performance.now()<blocco){if(Math.abs(scrollY-yFine())>1)ferma();requestAnimationFrame(tieni)}else{blocco=0;passato=true;if(L&&L.start)L.start()}};
+ addEventListener('scroll',()=>{if(blocco)return;const y=yFine();
+  if(!passato&&scrollY>y+4){blocco=performance.now()+1400;const L=window.__lenis;if(L&&L.stop)L.stop();ferma();requestAnimationFrame(tieni)}
   else if(passato&&prog()<PB-.15)passato=false},{passive:true});
  a.querySelector('.ap-scorri').addEventListener('click',()=>vai(PB+.07,3600));
  /* computer: ai lati della ripresa, a sinistra l'insegna e "scorri per entrare", a destra orario di oggi e tasti */
