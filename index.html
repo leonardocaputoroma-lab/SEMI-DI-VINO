@@ -1695,7 +1695,8 @@ html body #apertura.pc.end:after{opacity:1!important}
 
 #apertura .ap-lato{display:none}
 @media (min-aspect-ratio:4/3){
- #apertura .ap-lato{display:none;position:absolute;top:0;bottom:0;z-index:3;width:calc((100vw - 56.34svh)/2);box-sizing:border-box;padding:0 clamp(18px,3vw,56px);flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.2svh,22px);text-align:center;color:#e2c9a1;transition:opacity .6s ease}
+ html body #apertura .ap-intro{display:none!important}
+ #apertura .ap-lato{display:flex;position:absolute;top:0;bottom:0;z-index:3;width:calc((100vw - 56.34svh)/2);box-sizing:border-box;padding:0 clamp(18px,3vw,56px);flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.2svh,22px);text-align:center;color:#e2c9a1;transition:opacity .6s ease}
  #apertura .ap-lato.sx{left:0}#apertura .ap-lato.dx{right:0}
  #apertura.fu .ap-lato{opacity:0;pointer-events:none}
  #apertura .ap-lato img{width:min(100%,400px);height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
@@ -2465,7 +2466,7 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
   map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'};
  const tel=I.phone||'+393927474596',maps=I.maps||'https://www.google.com/maps/dir/?api=1&destination=Semi+di+Vino+Via+Alessandria+230+Roma';
  const SIGN='<img src="media/v4/insegna.webp" alt="Semi di Vino, ristorante enoteca" width="1386" height="368">';
- a.innerHTML=`<div class="ap-stage"><img class="ap-prima" src="media/${matchMedia('(min-aspect-ratio:1/1)').matches?'es5':'es4'}/001.webp" alt=""><canvas aria-hidden="true"></canvas><div class="ap-sfoc" aria-hidden="true"></div><div class="ap-fuori" aria-hidden="true"></div></div>
+ a.innerHTML=`<div class="ap-stage"><img class="ap-prima" src="media/es4/001.webp" alt=""><canvas aria-hidden="true"></canvas><div class="ap-sfoc" aria-hidden="true"></div><div class="ap-fuori" aria-hidden="true"></div></div>
   <div class="ap-vig" aria-hidden="true"></div>
   <div class="ap-intro">
    <span class="ap-mo">${EN?'Wine bar &amp; kitchen':'Enoteca con cucina'}</span>
@@ -2503,19 +2504,21 @@ const fab=document.getElementById('cfab');if(fab&&'IntersectionObserver'in windo
   const el=a.querySelector('.ap-status');el.textContent=txt;if(s&&!s.open)el.classList.add('closed')}catch(_){}
  /* LA RIPRESA: si entra scorrendo, la ripresa segue il dito */
  const sg=a.querySelector('.ap-stage'),cv=sg.querySelector('canvas'),cx=cv.getContext('2d',{alpha:false}),fu=a.querySelector('.ap-fuori'),tr=document.getElementById('track');
- const WIDE=matchMedia('(min-aspect-ratio:1/1)').matches,N=WIDE?121:140,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,PA=.03,PB=.86;
+ const N=140,WIDE=matchMedia('(min-aspect-ratio:1/1)').matches,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,PA=.03,PB=.86;
  const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)};
  /* computer: il video verticale riempie lo schermo e l'inquadratura segue la scena */
  const KP=[[0,0.47],[0.101,0.5],[0.374,0.5],[0.576,0.45],[0.77,0.4],[0.906,0.3],[0.971,0.22],[1,0.2]];
  const apy=t=>{if(t<=0)return KP[0][1];for(let i=1;i<KP.length;i++){if(t<=KP[i][0]){const[p,x]=KP[i-1],[q,y]=KP[i],k=(t-p)/(q-p),e=k*k*(3-2*k);return x+(y-x)*e}}return KP[KP.length-1][1]};
  const fr=new Array(N),ok=new Array(N).fill(false);let nOk=0;
- const url=i=>'media/'+(WIDE?'es5':'es4')+'/'+String(i+1).padStart(3,'0')+'.webp';
+ const url=i=>'media/es4/'+String(i+1).padStart(3,'0')+'.webp';
  const size=()=>{const d=Math.min(devicePixelRatio||1,2),r=sg.getBoundingClientRect();cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high'};
  /* computer: la ripresa verticale resta nitida al centro (non viene allargata) e ai lati c'è la stessa scena sfocata e un po' più scura */
  const sc=document.createElement('canvas'),sx=sc.getContext('2d');sc.width=48;sc.height=27;
  const blit=(im,py,al)=>{const W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight;cx.globalAlpha=al;
-  if(WIDE){const k=Math.max(W/iw,H/ih),w=iw*k,h=ih*k;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);return}
-  const k=Math.max(W/iw,H/ih)*1.075,w=iw*k,h=ih*k;cx.drawImage(im,(W-w)/2,(H-h)*.12,w,h)};
+  if(!WIDE||H/W>1.2){const k=Math.max(W/iw,H/ih)*1.075,w=iw*k,h=ih*k;cx.drawImage(im,(W-w)/2,(H-h)*.12,w,h);return}
+  if(al===1){const g=cx.createRadialGradient(W/2,H/2,H*.2,W/2,H/2,W*.62);g.addColorStop(0,'#4a1218');g.addColorStop(1,'#1d090b');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
+  const k=H/ih,w=iw*k,x=(W-w)/2,z=1.075;cx.save();cx.beginPath();cx.rect(x,0,w,H);cx.clip();cx.drawImage(im,x-(w*z-w)/2,0,w*z,H*z);cx.restore();
+  if(al===1){cx.fillStyle='rgba(226,201,161,.55)';const t=Math.max(1,Math.round(H/700));cx.fillRect(x-t,0,t,H);cx.fillRect(x+w,0,t,H)}};
  const near=i=>{for(let d=0;d<N;d++){if(i-d>=0&&ok[i-d])return i-d;if(i+d<N&&ok[i+d])return i+d}return -1};
  /* computer: niente video verticale con i lati sfocati. Si vede la foto vera di fuori a tutto schermo, nitida, e scorrendo ci si avvicina piano all'ingresso */
  const PC=false;if(WIDE&&innerHeight/innerWidth<=1.2)a.classList.add('pc');
